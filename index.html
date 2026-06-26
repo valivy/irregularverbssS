@@ -1,0 +1,2636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irregular Verbs Treasure Hunt: Art-Doll 3D Premium Edition</title>
+    <!-- Tailwind CSS for high-quality responsive layouts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Fredoka for a premium, playful, art-toy feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --parchment-light: #FAF6EE;
+            --parchment-dark: #EFE4CE;
+            --jungle-light: #52B788;
+            --jungle-dark: #1B4332;
+            --jungle-accent: #D8B257;
+            --jungle-earth: #8C5E3C;
+            --jungle-mud: #4A2810;
+            --soft-blue: #A9D6E5;
+            --coral-red: #E63946;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: radial-gradient(circle, var(--parchment-light) 50%, var(--parchment-dark) 100%);
+            color: #2D251E;
+            min-height: 100vh;
+        }
+
+        /* Premium Art-Toy RPG borders with simulated depth */
+        .box-premium {
+            background-color: #FCFAF6;
+            border: 4px solid var(--jungle-mud);
+            border-radius: 28px;
+            box-shadow: 0 10px 0 var(--jungle-mud), inset 0 0 16px rgba(74, 40, 16, 0.05);
+        }
+
+        .toy-box-glow {
+            box-shadow: 0 15px 30px rgba(74, 40, 16, 0.15), 0 5px 12px rgba(74, 40, 16, 0.1);
+        }
+
+        /* Interactive 3D Button styles */
+        .btn-game {
+            border-bottom: 5px solid rgba(0, 0, 0, 0.25);
+            transition: all 0.1s ease;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.15);
+        }
+        .btn-game:active {
+            border-bottom-width: 1px;
+            transform: translateY(4px);
+        }
+
+        /* Card flip for designer deck */
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 24px;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: var(--parchment-dark);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: var(--jungle-earth);
+            border-radius: 10px;
+        }
+
+        /* Floating decoration animations */
+        @keyframes float-gentle {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1deg); }
+        }
+        .animate-float-3d {
+            animation: float-gentle 4s ease-in-out infinite;
+        }
+
+        /* Pulse for achievements */
+        .pulse-slow {
+            animation: pulse 2.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+
+        /* Shaking effect on errors */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        .shake-active {
+            animation: shake 0.3s ease-in-out;
+        }
+
+        /* Word search grid style */
+        .wordsearch-cell {
+            aspect-ratio: 1;
+            transition: all 0.15s ease;
+        }
+        .wordsearch-cell.selected {
+            background-color: var(--jungle-light);
+            color: white;
+            transform: scale(0.92);
+            border-radius: 8px;
+            box-shadow: inset 0 0 6px rgba(0,0,0,0.2);
+        }
+        .wordsearch-cell.found {
+            background-color: var(--jungle-accent);
+            color: #2D251E;
+            transform: scale(0.95);
+            border-radius: 8px;
+            font-weight: 900;
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-6 flex flex-col justify-between min-h-screen">
+
+    <!-- SAFELY POSITIONED GLOBAL EMBEDDED 3D GRADIENTS DEFS (Bulletproof rendering for Chrome/Safari) -->
+    <svg style="position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0.01; pointer-events: none;" aria-hidden="true">
+        <defs>
+            <radialGradient id="grad-head" cx="50%" cy="40%" r="50%" fx="30%" fy="30%">
+                <stop offset="0%" stop-color="#FFEAD1" />
+                <stop offset="85%" stop-color="#EAB699" />
+                <stop offset="100%" stop-color="#D0967C" />
+            </radialGradient>
+            <radialGradient id="grad-pith-hat" cx="50%" cy="30%" r="60%">
+                <stop offset="0%" stop-color="#F7E3B5" />
+                <stop offset="80%" stop-color="#D8B257" />
+                <stop offset="100%" stop-color="#A68334" />
+            </radialGradient>
+            <radialGradient id="grad-adventurer" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#B2E2E2" />
+                <stop offset="70%" stop-color="#70AFA8" />
+                <stop offset="100%" stop-color="#4F7E78" />
+            </radialGradient>
+            <linearGradient id="grad-gold-medal" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFE259" />
+                <stop offset="100%" stop-color="#FFA751" />
+            </linearGradient>
+            <radialGradient id="grad-monster-body" cx="50%" cy="50%" r="60%">
+                <stop offset="0%" stop-color="#A7E8C4" />
+                <stop offset="85%" stop-color="#52B788" />
+                <stop offset="100%" stop-color="#1F5A3E" />
+            </radialGradient>
+            <radialGradient id="grad-amnesia-hood" cx="50%" cy="30%" r="60%">
+                <stop offset="0%" stop-color="#A1D2D6" />
+                <stop offset="80%" stop-color="#569AA0" />
+                <stop offset="100%" stop-color="#3B696D" />
+            </radialGradient>
+            <linearGradient id="grad-cardboard" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#E5C396" />
+                <stop offset="100%" stop-color="#B08D59" />
+            </linearGradient>
+            <radialGradient id="grad-cuckoo-dress" cx="50%" cy="50%" r="60%">
+                <stop offset="0%" stop-color="#FFB3C1" />
+                <stop offset="85%" stop-color="#E5989B" />
+                <stop offset="100%" stop-color="#B56576" />
+            </radialGradient>
+            <linearGradient id="grad-metal-steel" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="50%" stop-color="#D3D3D3" />
+                <stop offset="100%" stop-color="#808080" />
+            </linearGradient>
+            <radialGradient id="grad-ice-cube" cx="40%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#E0F7FA" />
+                <stop offset="70%" stop-color="#80DEEA" />
+                <stop offset="100%" stop-color="#00ACC1" />
+            </radialGradient>
+            <radialGradient id="grad-terracotta" cx="40%" cy="40%" r="70%">
+                <stop offset="0%" stop-color="#FF8A65" />
+                <stop offset="80%" stop-color="#E64A19" />
+                <stop offset="100%" stop-color="#BF360C" />
+            </radialGradient>
+            <radialGradient id="grad-brain-glow" cx="50%" cy="45%" r="60%">
+                <stop offset="0%" stop-color="#FFF9C4" />
+                <stop offset="80%" stop-color="#FFF59D" />
+                <stop offset="100%" stop-color="#FBC02D" />
+            </radialGradient>
+        </defs>
+    </svg>
+
+    <!-- GLOBAL CONTROLS BAR -->
+    <div class="max-w-6xl w-full mx-auto mb-3 bg-amber-900/10 rounded-2xl p-2.5 flex flex-col md:flex-row justify-between items-center gap-3 border border-[#4A2810]/20">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-amber-955">🌍 Global English Accent Selector:</span>
+            <select id="global-accent-select" onchange="changeGlobalAccent(this.value)" class="bg-white text-emerald-950 text-xs font-bold border-2 border-amber-900/20 rounded-lg px-2.5 py-1 focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                <option value="en-US">🇺🇸 General American Accent (US)</option>
+                <option value="en-GB">🇬🇧 Received Pronunciation Accent (UK)</option>
+                <option value="en-AU">🇦🇺 Australian English Accent (AU)</option>
+            </select>
+        </div>
+        <div class="text-[11px] text-amber-900 font-semibold text-center md:text-right">
+            Broaden your horizons by practicing with standard linguistic varieties of English!
+        </div>
+    </div>
+
+    <!-- NAVIGATION HEADER -->
+    <header id="global-header" class="hidden max-w-6xl w-full mx-auto mb-6 bg-amber-50/95 rounded-3xl p-4 shadow-md flex flex-col lg:flex-row justify-between items-center gap-4 border-4 border-[#4A2810] relative z-20">
+        
+        <!-- Left: Active Toy & Stats Info -->
+        <div class="flex items-center gap-4">
+            <div id="active-toy-puck" class="w-16 h-16 bg-white rounded-2xl border-4 border-[#4A2810] p-1 shadow-inner flex items-center justify-center">
+                <!-- SVG will render here -->
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <span id="player-toy-badge" class="bg-[#1B4332] text-yellow-300 text-xs px-2.5 py-0.5 rounded-full font-bold uppercase">The Adventurer</span>
+                    <span class="text-xs bg-amber-200 text-amber-950 px-2 py-0.5 rounded-full font-bold">LVL <span id="header-level">1</span></span>
+                </div>
+                <h2 id="header-explorer-name" class="font-extrabold text-lg text-emerald-950">Jane</h2>
+                <div class="w-32 bg-amber-900/20 h-2.5 rounded-full mt-1 overflow-hidden">
+                    <div id="header-xp-bar" class="bg-gradient-to-r from-emerald-500 to-emerald-400 h-full" style="width: 0%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Center: Game Stats Counters -->
+        <div class="flex items-center flex-wrap justify-center gap-3">
+            <div class="flex items-center gap-2 bg-yellow-100 border-2 border-[#4A2810] px-3 py-1.5 rounded-xl text-sm font-bold shadow-sm">
+                <span>🪙</span> <span id="header-coins">10</span>
+            </div>
+            <div class="flex items-center gap-2 bg-rose-100 border-2 border-[#4A2810] px-3 py-1.5 rounded-xl text-sm font-bold shadow-sm">
+                <span>🔥</span> <span id="header-streak">0 Streak</span>
+            </div>
+            <div class="flex items-center gap-2 bg-emerald-100 border-2 border-[#4A2810] px-3 py-1.5 rounded-xl text-sm font-bold shadow-sm">
+                <span>🗺️</span> <span id="header-progress">0/30 Verbs</span>
+            </div>
+        </div>
+
+        <!-- Right: Primary Global Tabs Navigation -->
+        <nav class="flex flex-wrap gap-1 bg-[#4A2810]/10 p-1.5 rounded-2xl justify-center">
+            <button onclick="switchTab('tab-home')" id="nav-tab-home" class="nav-btn bg-[#4A2810] text-white px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+                🏠 Home
+            </button>
+            <button onclick="switchTab('tab-flashcards')" id="nav-tab-flashcards" class="nav-btn hover:bg-[#4A2810]/10 text-amber-950 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+                📚 Cards
+            </button>
+            <button onclick="switchTab('tab-quiz')" id="nav-tab-quiz" class="nav-btn hover:bg-[#4A2810]/10 text-amber-950 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+                🎮 Quiz
+            </button>
+            <button onclick="switchTab('tab-writeall')" id="nav-tab-writeall" class="nav-btn hover:bg-[#4A2810]/10 text-amber-950 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+                ✍️ 3D Write
+            </button>
+            <button onclick="switchTab('tab-wordsearch')" id="nav-tab-wordsearch" class="nav-btn hover:bg-[#4A2810]/10 text-amber-950 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+                🧩 Puzzle
+            </button>
+            <button onclick="switchTab('tab-vocab')" id="nav-tab-vocab" class="nav-btn hover:bg-[#4A2810]/10 text-amber-950 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+                📖 Emotions
+            </button>
+        </nav>
+    </header>
+
+    <!-- MAIN CORE CONTAINER -->
+    <main class="max-w-6xl w-full mx-auto flex-grow flex items-stretch justify-center relative z-10">
+
+        <!-- TACTILE WELCOME SCREEN -->
+        <section id="tab-welcome" class="tab-pane w-full max-w-4xl mx-auto box-premium p-6 md:p-10 flex flex-col justify-between items-center text-center shadow-2xl relative overflow-hidden animate-float-3d">
+            <div class="absolute -top-12 -left-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-12 -right-12 w-48 h-48 bg-yellow-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="my-auto space-y-6 max-w-2xl">
+                <span class="bg-[#1B4332] text-yellow-300 text-xs sm:text-sm px-4 py-1.5 rounded-full font-extrabold uppercase tracking-widest shadow-inner">
+                    ✨ Art-Doll 3D Premium Experience
+                </span>
+                
+                <h1 class="text-4xl sm:text-6xl font-black text-amber-950 leading-none tracking-tight">
+                    Irregular Verbs <br>
+                    <span class="text-emerald-800">Treasure Hunt</span>
+                </h1>
+
+                <div class="w-36 h-36 mx-auto bg-amber-50 rounded-full border-4 border-dashed border-[#8C5E3C]/40 p-2 flex items-center justify-center relative shadow-inner">
+                    <svg viewBox="0 0 100 100" class="w-28 h-28">
+                        <ellipse cx="50" cy="85" rx="30" ry="8" fill="rgba(0,0,0,0.15)"/>
+                        <path d="M 25,60 L 75,60 L 70,85 L 30,85 Z" fill="url(#grad-cardboard)" stroke="#4A2810" stroke-width="3"/>
+                        <path d="M 25,60 C 25,40 75,40 75,60 Z" fill="url(#grad-pith-hat)" stroke="#4A2810" stroke-width="3"/>
+                        <polygon points="50,20 54,34 65,34 56,42 59,54 50,46 41,54 44,42 35,34 46,34" fill="url(#grad-gold-medal)"/>
+                    </svg>
+                </div>
+
+                <p class="text-sm sm:text-base text-amber-900 leading-relaxed font-medium">
+                    Embark on an immersive, visually rich linguistic journey! Master **30 high-impact English irregular verbs** and complete 3D challenges alongside six adorable collector art-dolls.
+                </p>
+
+                <div class="bg-white/80 p-4 rounded-2xl border-2 border-amber-950/15 max-w-md mx-auto space-y-2">
+                    <label class="block text-xs font-black uppercase text-amber-800 tracking-wider">Choose your explorer name:</label>
+                    <input type="text" id="welcome-name-input" value="Jane" class="w-full text-center bg-amber-50/50 px-4 py-2 rounded-xl border-2 border-amber-900/10 focus:outline-none focus:border-emerald-700 font-extrabold text-sm text-amber-950">
+                </div>
+            </div>
+
+            <div class="w-full mt-8 max-w-md flex flex-col gap-2">
+                <button onclick="startAdventureFromWelcome()" class="btn-game bg-emerald-600 hover:bg-emerald-700 text-white font-black text-lg sm:text-xl py-4 rounded-2xl shadow-md w-full tracking-wide">
+                    BEGIN ADVENTURE &rarr;
+                </button>
+                <span class="text-[10px] text-amber-900/60 font-semibold block">Fully optimized for intermediate English learners (B1/B2 CEFR)</span>
+            </div>
+        </section>
+
+        <!-- SECTION 1: HOME & THEORY TAB -->
+        <section id="tab-home" class="tab-pane hidden w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- Left 7 Cols: Theory & Learning Primer + Name Customizer -->
+            <div class="lg:col-span-7 box-premium p-6 md:p-8 flex flex-col justify-between">
+                <div>
+                    <span class="bg-[#1B4332] text-yellow-300 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">Jungle Base Camp</span>
+                    <h1 class="text-3xl md:text-4xl font-black text-amber-950 mt-2 mb-3 leading-none">Irregular Verbs Treasure Hunt</h1>
+                    
+                    <div class="bg-amber-100/60 p-4 rounded-2xl border-2 border-dashed border-[#8C5E3C]/40 mb-6 flex flex-col sm:flex-row items-center gap-4">
+                        <div class="w-12 h-12 bg-white rounded-full border border-amber-950/20 p-1 flex items-center justify-center">
+                            <span class="text-2xl">👤</span>
+                        </div>
+                        <div class="flex-grow w-full">
+                            <label class="block text-xs font-black uppercase text-amber-800 mb-1">Set Explorer Name:</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="player-name-input" value="Jane" class="w-full bg-white px-3.5 py-1.5 rounded-xl border-2 border-amber-900/20 focus:outline-none focus:border-emerald-700 font-bold text-sm" placeholder="Enter name...">
+                                <button onclick="savePlayerName()" class="btn-game bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-4 py-2 rounded-xl">Save</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-amber-900 leading-relaxed mb-6">
+                        Welcome, adventurer! Unlike regular verbs which simply add <strong>"-ed"</strong> in the past tense, English <strong>irregular verbs</strong> completely change their form in spelling and sound. They behave like shapeshifting artifacts!
+                    </p>
+
+                    <div class="space-y-4 mb-6">
+                        <h3 class="font-bold text-lg text-emerald-900">⚡ The Three Golden Keys of Conjugation</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="bg-amber-100/60 p-3 rounded-xl border border-amber-900/10">
+                                <span class="block text-xs font-bold text-amber-700">1. BASE FORM</span>
+                                <span class="font-extrabold text-emerald-950 text-base">Find</span>
+                                <p class="text-[10px] text-amber-900/80 mt-1">Simple continuous actions in the present tense.</p>
+                            </div>
+                            <div class="bg-yellow-100/60 p-3 rounded-xl border border-[#D8B257]">
+                                <span class="block text-xs font-bold text-yellow-800">2. PAST SIMPLE</span>
+                                <span class="font-extrabold text-amber-950 text-base">Found</span>
+                                <p class="text-[10px] text-amber-900/80 mt-1">Actions completed in past time.</p> 
+                            </div>
+                            <div class="bg-rose-100/60 p-3 rounded-xl border border-rose-300">
+                                <span class="block text-xs font-bold text-rose-800">3. PAST PARTICIPLE</span>
+                                <span class="font-extrabold text-rose-950 text-base">Found</span>
+                                <p class="text-[10px] text-amber-900/80 mt-1">Used for perfect tenses (e.g. "I have found").</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border-2 border-dashed border-emerald-800/20 mb-6">
+                        <h3 class="font-bold text-sm text-emerald-900 uppercase tracking-wide mb-3 flex items-center gap-2">
+                            <span>🧠</span> Cognitive Association Strategy (Mind Maps)
+                        </h3>
+                        <p class="text-xs text-amber-900 leading-relaxed mb-4">
+                            Don't just memorize! Cognitive psychologists find that clustering verbs by phonetic change patterns boosts long-term linguistic retrieval. Check out these core clusters:
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+                            <div class="bg-emerald-50 p-2.5 rounded-lg border border-emerald-100">
+                                <span class="font-bold text-emerald-950 block mb-1">🌊 The I - A - U Shift</span>
+                                <p class="text-amber-900/90">Vowels shift from I to A to U in harmony:</p>
+                                <span class="font-mono font-bold text-emerald-800">begin &rarr; began &rarr; begun</span>
+                            </div>
+                            <div class="bg-yellow-50 p-2.5 rounded-lg border border-yellow-200">
+                                <span class="font-bold text-yellow-950 block mb-1">🍂 The O-Kewn Pattern</span>
+                                <p class="text-amber-900/90">Past participle ends in standard -wn:</p>
+                                <span class="font-mono font-bold text-yellow-800">fly &rarr; flew &rarr; flown</span>
+                            </div>
+                            <div class="bg-rose-50 p-2.5 rounded-lg border border-rose-100">
+                                <span class="font-bold text-rose-950 block mb-1">🔒 Safe Double Identity</span>
+                                <p class="text-amber-900/90">Past simple & participle share same form:</p>
+                                <span class="font-mono font-bold text-rose-800">dig &rarr; dug &rarr; dug</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 items-center justify-between border-t border-amber-900/10 pt-4 mt-4">
+                    <span class="text-xs text-[#8C5E3C] font-semibold">Select your character on the right to start playing!</span>
+                    <button onclick="switchTab('tab-quiz')" class="btn-game bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-8 py-3.5 rounded-2xl text-lg w-full sm:w-auto text-center">
+                        Play Game &rarr;
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right 5 Cols: Designer Art-Doll Selector -->
+            <div class="lg:col-span-5 flex flex-col justify-between">
+                <div class="box-premium p-6 flex flex-col justify-between h-full">
+                    <div>
+                        <h2 class="text-2xl font-black text-amber-950 mb-1">Select Your Art-Doll</h2>
+                        <p class="text-xs text-amber-800 mb-6">Choose one of the six collectible vinyl figures inspired by image_1f4c42.png:</p>
+
+                        <div class="grid grid-cols-2 gap-3 mb-6">
+                            <button onclick="selectToyDoll('bunny')" id="toy-btn-bunny" class="toy-card-btn bg-white border-4 border-emerald-800 p-2 rounded-2xl hover:bg-amber-50 transition flex flex-col items-center">
+                                <div class="w-16 h-16" id="svg-preview-bunny"></div>
+                                <span class="text-xs font-extrabold text-[#4A2810] mt-1">The Adventurer</span>
+                            </button>
+                            <button onclick="selectToyDoll('monster')" id="toy-btn-monster" class="toy-card-btn bg-white border-2 border-amber-900/10 p-2 rounded-2xl hover:bg-amber-50 transition flex flex-col items-center">
+                                <div class="w-16 h-16" id="svg-preview-monster"></div>
+                                <span class="text-xs font-extrabold text-[#4A2810] mt-1">The Monster</span>
+                            </button>
+                            <button onclick="selectToyDoll('amnesia')" id="toy-btn-amnesia" class="toy-card-btn bg-white border-2 border-amber-900/10 p-2 rounded-2xl hover:bg-amber-50 transition flex flex-col items-center">
+                                <div class="w-16 h-16" id="svg-preview-amnesia"></div>
+                                <span class="text-xs font-extrabold text-[#4A2810] mt-1">Amnesia</span>
+                            </button>
+                            <button onclick="selectToyDoll('cuckoo')" id="toy-btn-cuckoo" class="toy-card-btn bg-white border-2 border-amber-900/10 p-2 rounded-2xl hover:bg-amber-50 transition flex flex-col items-center">
+                                <div class="w-16 h-16" id="svg-preview-cuckoo"></div>
+                                <span class="text-xs font-extrabold text-[#4A2810] mt-1">Cuckoo</span>
+                            </button>
+                            <button onclick="selectToyDoll('staring')" id="toy-btn-staring" class="toy-card-btn bg-white border-2 border-amber-900/10 p-2 rounded-2xl hover:bg-amber-50 transition flex flex-col items-center">
+                                <div class="w-16 h-16" id="svg-preview-staring"></div>
+                                <span class="text-xs font-extrabold text-[#4A2810] mt-1">Staring</span>
+                            </button>
+                            <button onclick="selectToyDoll('nowhere')" id="toy-btn-nowhere" class="toy-card-btn bg-white border-2 border-amber-900/10 p-2 rounded-2xl hover:bg-amber-50 transition flex flex-col items-center">
+                                <div class="w-16 h-16" id="svg-preview-nowhere"></div>
+                                <span class="text-xs font-extrabold text-[#4A2810] mt-1">Nowhere Safe</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-yellow-50 to-orange-100 p-4 rounded-2xl border-2 border-amber-900/20 text-center relative overflow-hidden">
+                        <span class="text-[10px] bg-yellow-400 text-yellow-950 font-black px-2 py-0.5 rounded-full absolute top-2 right-2 uppercase tracking-widest">Collector Box</span>
+                        <h4 id="box-doll-title" class="font-black text-amber-950 text-lg">The Adventurer</h4>
+                        <p id="box-doll-desc" class="text-xs text-amber-900/80 max-w-xs mx-auto mt-1">Wears a cozy shaded hood with an adventurer's wide brim hat. She holds a tiny golden clover leaf for good luck.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: FLASHCARDS STUDY DECK TAB -->
+        <section id="tab-flashcards" class="tab-pane hidden w-full max-w-4xl mx-auto box-premium p-6 md:p-8 flex flex-col justify-between min-h-[520px]">
+            <div class="text-center mb-4">
+                <span class="bg-amber-900 text-yellow-300 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wide">Study Deck</span>
+                <h1 class="text-2xl font-black text-amber-950 mt-1">Irregular Verbs Interactive Cards</h1>
+                <p class="text-xs text-amber-800 mt-1">Review all three forms of the verb directly on the card. Tap the card to flip and reveal context sentences.</p>
+            </div>
+
+            <!-- NEW VERB SEARCH ENGINE & FILTER BAR -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-2.5 bg-white/60 p-3.5 rounded-2xl border border-amber-900/15 mb-4 text-xs sm:text-sm">
+                <div class="md:col-span-2 relative">
+                    <input type="text" id="verb-search-input" oninput="handleVerbSearch(this.value)" class="w-full bg-amber-50/50 px-3 py-2 rounded-xl border border-amber-900/20 focus:outline-none focus:border-emerald-700 font-bold" placeholder="🔍 Search verbs (e.g. seek, built, flew)...">
+                    <div id="search-autocomplete-dropdown" class="absolute left-0 right-0 mt-1.5 bg-white border border-amber-900/20 rounded-xl max-h-48 overflow-y-auto hidden z-30 shadow-lg"></div>
+                </div>
+
+                <div class="flex justify-between items-center px-2.5 py-2 border-r border-amber-900/15 bg-amber-100/30 rounded-xl">
+                    <span class="text-amber-900 font-semibold">Mastery:</span>
+                    <span id="flashcard-mastery-count" class="font-black text-emerald-800">0 / 30</span>
+                </div>
+
+                <div>
+                    <select id="flashcard-filter-select" onchange="filterFlashcards()" class="w-full bg-amber-50 text-emerald-950 border border-amber-300 rounded-xl px-2 py-2 font-bold focus:outline-none">
+                        <option value="all">All Cards</option>
+                        <option value="practice">Needs Practice</option>
+                        <option value="mistakes">⚠️ Quiz Mistakes</option>
+                        <option value="known">Mastered</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex justify-center items-center py-2">
+                <div id="flashcards-empty-state" class="hidden text-center space-y-4 py-8">
+                    <div class="w-32 h-32 mx-auto">
+                        <svg viewBox="0 0 100 100" class="w-full h-full">
+                            <circle cx="50" cy="50" r="45" fill="#E8F5E9" />
+                            <circle cx="50" cy="50" r="35" fill="#C8E6C9" />
+                            <path d="M 35,50 L 45,62 L 68,38" stroke="#1B4332" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-black text-emerald-950">No Mistakes Tracked!</h3>
+                    <p class="text-xs text-amber-900 max-w-xs mx-auto">Fantastic! Your mistakes list is currently empty. Play the Quiz to find and record your language gaps.</p>
+                </div>
+
+                <div id="flashcard-interactive-wrapper" class="w-full max-w-sm h-80 flip-card cursor-pointer">
+                    <div id="deck-card-inner" class="flip-card-inner h-full">
+                        <!-- FRONT -->
+                        <div class="flip-card-front bg-amber-50 border-4 border-yellow-500 p-4 flex flex-col justify-between items-center relative">
+                            <div class="w-full flex justify-between items-center text-[10px] text-amber-800 font-bold uppercase tracking-widest">
+                                <span>Verb Conjugations</span>
+                                <span id="quiz-mistake-badge" class="hidden bg-rose-200 text-rose-800 px-2 py-0.5 rounded-full text-[9px] font-black">Missed in Quiz</span>
+                            </div>
+
+                            <div id="card-front-illustration" class="w-24 h-24 my-1 bg-white rounded-full border border-amber-900/10 p-2 flex items-center justify-center">
+                                <!-- Generates dynamically -->
+                            </div>
+
+                            <div class="text-center w-full space-y-1">
+                                <div class="bg-amber-100/50 p-1 rounded-lg border border-amber-200">
+                                    <span class="text-[9px] text-amber-800 uppercase block font-semibold">Base Form</span>
+                                    <span id="card-front-base" class="text-xl font-black text-amber-950">SEEK</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    <div class="bg-amber-100/50 p-1.5 rounded-lg border border-amber-200">
+                                        <span class="text-[9px] text-amber-800 uppercase block font-semibold">Past Simple</span>
+                                        <span id="card-front-past" class="text-sm font-black text-[#1B4332]">SOUGHT</span>
+                                    </div>
+                                    <div class="bg-amber-100/50 p-1.5 rounded-lg border border-amber-200">
+                                        <span class="text-[9px] text-amber-800 uppercase block font-semibold">Past Participle</span>
+                                        <span id="card-front-participle" class="text-sm font-black text-[#1B4332]">SOUGHT</span>
+                                    </div>
+                                </div>
+                                <span class="text-[10px] text-amber-700 block mt-1 animate-bounce">💡 Tap card to flip</span>
+                            </div>
+                            <div class="w-full flex gap-2" onclick="event.stopPropagation()">
+                                <button onclick="setCardMastery(false)" class="btn-game bg-rose-700 hover:bg-rose-800 text-white font-bold text-xs py-1.5 px-3 rounded-xl flex-1 text-center transition">
+                                    ❌ Not Yet
+                                </button>
+                                <button onclick="setCardMastery(true)" class="btn-game bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-1.5 px-3 rounded-xl flex-1 text-center transition">
+                                    ✔️ Already Know It
+                                </button>
+                            </div>
+                        </div>
+                        <!-- BACK -->
+                        <div class="flip-card-back bg-[#1B4332] border-4 border-yellow-500 rounded-2xl p-5 flex flex-col justify-between items-center text-white">
+                            <span class="text-xs text-emerald-300 font-bold uppercase">Verb Details</span>
+                            <div class="text-center my-auto w-full">
+                                <p id="card-back-definition" class="text-xs sm:text-sm text-emerald-100 italic">"We sought shelter under trees."</p>
+                            </div>
+                            <div class="w-full flex gap-2" onclick="event.stopPropagation()">
+                                <button onclick="setCardMastery(false)" class="btn-game bg-rose-700 hover:bg-rose-800 text-white font-bold text-xs py-1.5 px-3 rounded-xl flex-1 text-center transition">
+                                    ❌ Not Yet
+                                </button>
+                                <button onclick="setCardMastery(true)" class="btn-game bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-1.5 px-3 rounded-xl flex-1 text-center transition">
+                                    ✔️ Already Know It
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Controls -->
+            <div id="flashcard-controls-bar" class="flex justify-between items-center mt-4 border-t border-amber-900/10 pt-4">
+                <button onclick="navigateFlashcard(-1)" class="btn-game bg-amber-200 hover:bg-amber-300 text-amber-950 font-bold py-2 px-4 rounded-xl text-xs sm:text-sm">
+                    &larr; Previous
+                </button>
+                <div class="flex flex-col items-center">
+                    <span class="text-xs text-amber-800 font-bold" id="card-index-indicator">Card 1 / 30</span>
+                    <button id="btn-flashcard-speak" onclick="speakCardAudio(event)" class="text-xs font-bold text-emerald-800 hover:underline mt-1">🔊 Pronounce (Selected Accent)</button>
+                </div>
+                <button onclick="navigateFlashcard(1)" class="btn-game bg-amber-200 hover:bg-amber-300 text-amber-950 font-bold py-2 px-4 rounded-xl text-xs sm:text-sm">
+                    Next &rarr;
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 3: QUIZ (MAIN TREASURE GAME) TAB -->
+        <section id="tab-quiz" class="tab-pane hidden w-full flex flex-col gap-6 max-w-4xl mx-auto">
+            
+            <!-- Map Stage Progression Indicator -->
+            <div class="bg-amber-50/95 rounded-2xl p-4 border-4 border-[#4A2810] flex flex-col sm:flex-row justify-between items-center gap-4 shadow-sm">
+                <div class="w-full flex-grow">
+                    <div class="flex justify-between items-center mb-1 text-xs font-bold text-amber-900">
+                        <span>🗺️ MAP TRACK PROGRESS</span>
+                        <span id="map-progress-text">Stage 1 of 30</span>
+                    </div>
+                    <div class="w-full bg-amber-900/20 h-4 rounded-full overflow-hidden relative border border-amber-900/30">
+                        <div id="map-progress-fill" class="bg-gradient-to-r from-emerald-600 to-emerald-400 h-full transition-all duration-500" style="width: 3.33%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Interactive Challenge Box -->
+            <div id="challenge-card" class="bg-amber-50/95 box-premium p-6 md:p-8 flex flex-col justify-between shadow-xl min-h-[460px]">
+                <div>
+                    <!-- Header of Stage -->
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-amber-900/20 pb-4 mb-6 gap-2">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase text-emerald-800 tracking-wider block">Conjugate the Verb</span>
+                            <h1 id="current-verb-name" class="text-3xl font-black text-amber-950 text-wrap break-all">SEEK</h1>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="speakCurrentVerb()" class="btn-game bg-yellow-400 text-yellow-950 text-xs px-3 py-1.5 rounded-lg font-bold">
+                                🔊 Hear Pronunciation
+                            </button>
+                            <span class="text-xs bg-amber-100 text-amber-950 px-2.5 py-1.5 rounded-full font-bold border border-amber-200" id="challenge-type-badge">MULTIPLE CHOICE</span>
+                        </div>
+                    </div>
+
+                    <!-- Adventure Context with aligned vector representation -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-amber-100/40 p-4 rounded-xl border border-amber-900/10 mb-6">
+                        <div class="md:col-span-10">
+                            <span class="text-xs font-bold uppercase text-amber-800 tracking-wider block mb-1">Contextual Scenario:</span>
+                            <p id="current-verb-definition" class="text-amber-950 text-xs sm:text-sm font-semibold">"To search for something secret or valuable."</p>
+                        </div>
+                        <div class="md:col-span-2 flex justify-center">
+                            <!-- Helper visual matching the active verb context -->
+                            <div id="quiz-verb-illustration" class="w-16 h-14 bg-white rounded-full border border-amber-950/20 p-1 flex items-center justify-center">
+                                <!-- Dynamic SVG of specific verb action renders here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Game Zone -->
+                <div id="gameplay-interactive-zone" class="my-4">
+                    <!-- Loaded dynamically -->
+                </div>
+
+                <!-- Evaluation Footer with safety confirmation and Undo option -->
+                <div class="border-t border-amber-900/20 pt-6 mt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div id="game-feedback-area" class="text-xs sm:text-sm font-bold flex items-center gap-2"></div>
+                    <div class="flex flex-wrap gap-2 w-full sm:w-auto justify-end">
+                        <button id="btn-undo-answer" onclick="undoQuizAction()" class="btn-game bg-amber-200 hover:bg-amber-300 text-amber-950 text-xs sm:text-sm px-4 py-3 rounded-xl font-bold">
+                            ↩️ Undo Action
+                        </button>
+                        <button id="btn-check-answer" onclick="checkUserAnswer()" class="btn-game bg-emerald-600 hover:bg-emerald-700 text-white w-full sm:w-auto px-8 py-3 rounded-xl font-bold">
+                            CHECK ANSWER
+                        </button>
+                        <button id="btn-next-stage" onclick="advanceStage()" class="btn-game bg-yellow-400 text-yellow-950 hidden w-full sm:w-auto px-8 py-3 rounded-xl font-bold">
+                            NEXT STAGE &rarr;
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: 3D WRITE-IT-ALL TAB (Type All 3 Conjugation Forms) -->
+        <section id="tab-writeall" class="tab-pane hidden w-full max-w-4xl mx-auto box-premium p-6 md:p-8 flex flex-col justify-between min-h-[500px]">
+            <div>
+                <div class="text-center mb-6">
+                    <span class="bg-emerald-800 text-yellow-300 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">3D Conjugation Mastery</span>
+                    <h1 class="text-2xl font-black text-amber-950 mt-1">Write the Three Golden Shapes</h1>
+                    <p class="text-xs text-amber-800 mt-1">Study the 3D visual clue, then type out all three conjugation forms accurately to lock in your score.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    
+                    <!-- Left: Custom 3D Illustration Panel -->
+                    <div class="md:col-span-4 flex flex-col items-center">
+                        <div id="writeall-visual-container" class="w-40 h-40 bg-white rounded-3xl border-4 border-dashed border-[#8C5E3C]/30 flex items-center justify-center p-4 shadow-inner">
+                            <!-- SVG Action Clue Rendered Here Dynamically -->
+                        </div>
+                        <p class="text-xs text-amber-900 text-center font-bold mt-3" id="writeall-verb-concept">Verb concept loading...</p>
+                    </div>
+
+                    <!-- Right: Form Input Panel -->
+                    <div class="md:col-span-8 space-y-4">
+                        <div class="space-y-3">
+                            <!-- Base Input -->
+                            <div class="bg-white p-3 rounded-2xl border-2 border-amber-900/10">
+                                <label class="block text-xs font-extrabold text-amber-700 uppercase mb-1">1. Base Form (Infinitive)</label>
+                                <input type="text" id="writeall-input-base" class="w-full bg-amber-50/50 px-3.5 py-2 rounded-xl border-2 border-amber-900/10 focus:outline-none focus:ring-2 focus:ring-emerald-700 font-extrabold text-sm text-emerald-950" placeholder="Type base form (e.g. speak)...">
+                            </div>
+                            <!-- Past Simple Input -->
+                            <div class="bg-white p-3 rounded-xl border-2 border-amber-900/10">
+                                <label class="block text-xs font-black uppercase text-amber-700 mb-1">2. Past Simple</label>
+                                <input type="text" id="writeall-input-past" class="w-full bg-amber-50/50 px-3.5 py-2 rounded-xl border-2 border-amber-900/10 focus:outline-none focus:ring-2 focus:ring-emerald-700 font-extrabold text-sm text-emerald-950" placeholder="Type past simple...">
+                            </div>
+                            <!-- Past Participle Input -->
+                            <div class="bg-white p-3 rounded-xl border-2 border-amber-900/10">
+                                <label class="block text-xs font-black uppercase text-amber-700 mb-1">3. Past Participle</label>
+                                <input type="text" id="writeall-input-participle" class="w-full bg-amber-50/50 px-3.5 py-2 rounded-xl border-2 border-amber-900/10 focus:outline-none focus:ring-2 focus:ring-emerald-700 font-extrabold text-sm text-emerald-950" placeholder="Type past participle...">
+                            </div>
+                        </div>
+
+                        <!-- Action Controls -->
+                        <div class="flex items-center justify-between border-t border-amber-900/10 pt-4 gap-2">
+                            <button onclick="skipWriteall()" class="text-xs font-black text-amber-900/60 hover:text-amber-900">Skip Verb</button>
+                            <div class="flex gap-2">
+                                <button onclick="clearWriteallInputs()" class="btn-game bg-rose-100 hover:bg-rose-200 text-rose-800 font-black text-xs py-2 px-4 rounded-xl">Clear All</button>
+                                <button onclick="submitWriteall()" class="btn-game bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-6 py-2.5 rounded-xl">Verify Forms</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="writeall-feedback-area" class="mt-4 text-xs font-bold text-center h-4"></div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: WORD SEARCH PUZZLE (SOPA DE LETRAS) TAB -->
+        <section id="tab-wordsearch" class="tab-pane hidden w-full max-w-4xl mx-auto box-premium p-6 md:p-8 flex flex-col justify-between min-h-[500px]">
+            <div>
+                <div class="text-center mb-4">
+                    <span class="bg-[#1B4332] text-yellow-300 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wide">Jungle Challenges</span>
+                    <h1 class="text-2xl font-black text-amber-950 mt-1">Irregular Verbs Word Search</h1>
+                    <p class="text-xs text-amber-800 mt-1">Tap letters in sequence to highlight and submit past tense forms of the verbs! Find them all to earn extra 🪙 coins.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    
+                    <!-- Left: Word Search Interactive Board Grid -->
+                    <div class="md:col-span-7 flex justify-center">
+                        <div id="wordsearch-grid-container" class="grid grid-cols-10 gap-1 bg-[#4A2810]/10 p-2.5 rounded-2xl w-full max-w-[340px] sm:max-w-[400px]">
+                            <!-- Cells generated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Word List Tracker and Controls -->
+                    <div class="md:col-span-5 space-y-4">
+                        <div class="bg-amber-100/40 p-4 rounded-xl border border-amber-950/15">
+                            <h3 class="font-extrabold text-sm text-[#4A2810] uppercase mb-2">🔎 Hidden Past Simple Keys:</h3>
+                            <div id="wordsearch-list-container" class="grid grid-cols-2 gap-2 text-xs">
+                                <!-- Words listed here with checklist -->
+                            </div>
+                        </div>
+
+                        <!-- Current Built Word Selection Indicator -->
+                        <div class="bg-white p-3 rounded-xl border-2 border-[#4A2810] flex justify-between items-center">
+                            <div>
+                                <span class="text-[9px] uppercase font-bold text-amber-700 block">Selected String:</span>
+                                <span id="wordsearch-current-word" class="font-black text-emerald-950 text-lg tracking-wider">-</span>
+                            </div>
+                            <div class="flex gap-1.5">
+                                <button onclick="clearWordsearchSelection()" class="bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs py-1.5 px-3 rounded-lg">
+                                    Clear
+                                </button>
+                                <button onclick="submitWordsearchSelection()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs py-1.5 px-3.5 rounded-lg">
+                                    Submit
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="wordsearch-feedback" class="text-xs font-bold text-emerald-800 h-4 text-center"></div>
+
+                        <button onclick="regenerateWordsearch()" class="btn-game bg-amber-200 hover:bg-amber-300 text-amber-950 font-bold py-2 w-full rounded-xl text-xs">
+                            🔄 Regenerate New Puzzle
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: B1/B2 EMOTIONS VOCABULARY TAB -->
+        <section id="tab-vocab" class="tab-pane hidden w-full max-w-4xl mx-auto box-premium p-6 md:p-8 flex flex-col justify-between min-h-[500px]">
+            <div>
+                <div class="text-center mb-6">
+                    <span class="bg-[#1B4332] text-yellow-300 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wide">B1/B2 Emotions Core</span>
+                    <h1 class="text-2xl font-black text-amber-950 mt-1">Adventure Island Emotions Dictionary</h1>
+                    <p class="text-xs text-amber-800 mt-1">Master key level B1/B2 emotion adjectives to express feelings on the island. Match them correctly below to earn bonuses!</p>
+                </div>
+
+                <!-- Vocabulary interactive Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8 max-h-[220px] overflow-y-auto pr-2 custom-scrollbar">
+                    <div id="vocab-grid-root" class="col-span-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2"></div>
+                </div>
+
+                <!-- Divider / Challenge -->
+                <div class="border-t-2 border-dashed border-[#4A2810]/20 pt-6">
+                    <h3 class="font-extrabold text-lg text-emerald-950 flex items-center gap-2 mb-2">
+                        🧠 Jungle Emotion Match Game
+                    </h3>
+                    <p class="text-xs text-amber-800 mb-4">Link the correct B1/B2 Emotion word to its definition to earn extra 🪙 20 coins!</p>
+
+                    <div id="vocab-minigame-card" class="bg-amber-100/50 p-4 rounded-xl border border-amber-900/15 flex flex-col md:flex-row justify-between items-center gap-4">
+                        <div>
+                            <span class="text-[10px] uppercase font-bold text-amber-800 block">Definition Match:</span>
+                            <p id="vocab-target-def" class="text-xs sm:text-sm text-emerald-950 font-bold">Loading definition...</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 justify-center" id="vocab-game-options">
+                            <!-- Button choices here -->
+                        </div>
+                    </div>
+                    <div id="vocab-mini-feedback" class="text-xs font-bold text-emerald-800 mt-2 text-center h-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: FINAL VICTORY SCREEN -->
+        <section id="victory-screen" class="hidden w-full bg-[#FAF3E0] box-premium p-6 md:p-8 flex flex-col items-center max-w-4xl mx-auto shadow-2xl relative">
+            <div class="text-center mb-4">
+                <div class="w-20 h-20 mx-auto mb-2 pulse-slow">
+                    <svg viewBox="0 0 100 100">
+                        <polygon points="10,80 20,30 40,55 50,20 60,55 80,30 90,80" fill="#D8B257" stroke="#4A2810" stroke-width="4" />
+                        <circle cx="20" cy="27" r="5" fill="#E63946" />
+                        <circle cx="50" cy="17" r="5" fill="#3a86c8" />
+                        <circle cx="80" cy="27" r="5" fill="#52B788" />
+                        <rect x="15" y="75" width="70" height="8" rx="3" fill="#4A2810" />
+                    </svg>
+                </div>
+                <h1 class="text-3xl md:text-4xl font-black text-amber-950">Island Secrets Unlocked!</h1>
+                <p class="text-emerald-800 font-bold text-xs sm:text-sm mt-1">Outstanding! The Irregular Verb Scroll has been fully restored.</p>
+            </div>
+
+            <!-- Dynamic Confetti / Coin rain Canvas -->
+            <div class="w-full h-44 bg-gradient-to-br from-amber-50 to-orange-100 rounded-2xl border-4 border-[#4A2810] relative overflow-hidden flex items-center justify-center">
+                <canvas id="victory-canvas" class="absolute inset-0 pointer-events-none w-full h-full"></canvas>
+                <!-- Animated Golden Chest -->
+                <svg viewBox="0 0 100 100" class="w-32 h-32 relative z-10">
+                    <rect x="20" y="55" width="60" height="30" rx="5" fill="#8C5E3C" stroke="#4A2810" stroke-width="4" />
+                    <line x1="30" y1="55" x2="30" y2="85" stroke="#4A2810" stroke-width="3" />
+                    <line x1="70" y1="55" x2="70" y2="85" stroke="#4A2810" stroke-width="3" />
+                    <circle cx="35" cy="53" r="10" fill="#D8B257" />
+                    <circle cx="50" cy="51" r="12" fill="#D8B257" />
+                    <circle cx="65" cy="53" r="10" fill="#D8B257" />
+                    <path d="M 20,45 C 20,25 80,25 80,45 Z" fill="#8C5E3C" stroke="#4A2810" stroke-width="4" />
+                    <rect x="45" y="45" width="10" height="15" fill="#D8B257" stroke="#4A2810" stroke-width="2" />
+                    <circle cx="50" cy="52" r="3" fill="#4A2810" />
+                </svg>
+            </div>
+
+            <!-- Victory Stats Board -->
+            <div class="bg-amber-100 rounded-xl p-4 border-2 border-amber-900/20 w-full max-w-md my-4 grid grid-cols-2 gap-3 text-center">
+                <div class="p-2 bg-white rounded-lg shadow-sm border border-amber-900/10">
+                    <span class="text-[10px] uppercase text-amber-800 font-bold block">Coins Acquired</span>
+                    <span id="victory-coins" class="text-xl font-black text-yellow-600">0</span>
+                </div>
+                <div class="p-2 bg-white rounded-lg shadow-sm border border-amber-900/10">
+                    <span class="text-[10px] uppercase text-amber-800 font-bold block">Conjugation Accuracy</span>
+                    <span id="victory-accuracy" class="text-xl font-black text-rose-600">100%</span>
+                </div>
+                <div class="p-2 bg-white rounded-lg shadow-sm border border-amber-900/10">
+                    <span class="text-[10px] uppercase text-amber-800 font-bold block">Maximum Streak</span>
+                    <span id="victory-streak" class="text-xl font-black text-orange-600">0</span>
+                </div>
+                <div class="p-2 bg-white rounded-lg shadow-sm border border-amber-900/10">
+                    <span class="text-[10px] uppercase text-amber-800 font-bold block">Total Time Played</span>
+                    <span id="victory-time" class="text-xl font-black text-blue-800">0m</span>
+                </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="flex flex-col sm:flex-row gap-2 w-full max-w-md">
+                <button onclick="restartEntireGame()" class="btn-game bg-emerald-600 hover:bg-emerald-700 text-white flex-grow py-3 px-6 rounded-xl font-bold">
+                    🔄 Play Again
+                </button>
+                <button onclick="switchTab('tab-flashcards')" class="btn-game bg-yellow-400 text-yellow-950 flex-grow py-3 px-6 rounded-xl font-bold">
+                    📚 Review Cards
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ALERT / DIALOG MODAL (NO BROWSER ALERT BYPASS) -->
+    <div id="custom-alert-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-amber-50 box-premium p-6 max-w-sm w-full text-center">
+            <h3 class="text-xl font-black text-amber-950 mb-3" id="alert-modal-title">Adventure Notice</h3>
+            <p class="text-amber-900 font-medium text-xs sm:text-sm mb-6" id="alert-modal-text"></p>
+            <button onclick="closeAlertModal()" class="btn-game bg-yellow-400 text-yellow-950 w-full py-2.5 rounded-xl font-bold">
+                Affirmative!
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN SYSTEM CONTROLLER SCRIPT -->
+    <script>
+        // --- DATASET DEFINITION (30 VERBS strictly B1/B2 CEFR standard) ---
+        const verbData = [
+            {
+                base: "seek", past: "sought", participle: "sought",
+                definition: "To try to find or search for something valuable.",
+                context: "We sought the golden monkey statue in the dark caves.",
+                exampleSentences: ["They ___ for clues near the ancient tree.", "We have ___ the sacred emerald for years."],
+                choices: ["seeked", "sought", "soughten", "sook"]
+            },
+            {
+                base: "hide", past: "hid", participle: "hidden",
+                definition: "To put yourself or something else out of sight.",
+                context: "The jaguar hid inside the hollow trunk.",
+                exampleSentences: ["The jaguar ___ in the high leaves.", "The key was ___ under a flat stone."],
+                choices: ["hided", "hid", "hidden", "hud"]
+            },
+            {
+                base: "dig", past: "dug", participle: "dug",
+                definition: "To break up and move soil or earth with tools.",
+                context: "They dug three deep holes near the riverbed.",
+                exampleSentences: ["The dog ___ a hole for its bone.", "We have ___ through the ancient walls."],
+                choices: ["digged", "dug", "dag", "dog"]
+            },
+            {
+                base: "find", past: "found", participle: "found",
+                definition: "To discover something by chance or effort.",
+                context: "The explorers found the map inside an old bottle.",
+                exampleSentences: ["Yesterday, I ___ a silver key.", "Have you ___ the trail back yet?"],
+                choices: ["finded", "found", "founded", "finden"]
+            },
+            {
+                base: "choose", past: "chose", participle: "chosen",
+                definition: "To select one thing over another.",
+                context: "I chose the wooden path because it looked safer.",
+                exampleSentences: ["She ___ the glowing jewel.", "You have ___ the right answer!"],
+                choices: ["choosed", "chose", "chosen", "choosen"]
+            },
+            {
+                base: "fly", past: "flew", participle: "flown",
+                definition: "To move through the air using wings.",
+                context: "A colorful macaw flew over the jungle canopy.",
+                exampleSentences: ["The bats ___ out of the cave at dusk.", "The birds have ___ south for winter."],
+                choices: ["flied", "flew", "flown", "flewened"]
+            },
+            {
+                base: "run", past: "ran", participle: "run",
+                definition: "To move fast on foot.",
+                context: "We ran away from the wild bees.",
+                exampleSentences: ["The monkeys ___ across the bridge.", "He has ___ three miles this morning."],
+                choices: ["runned", "ran", "run", "rin"]
+            },
+            {
+                base: "fight", past: "fought", participle: "fought",
+                definition: "To use force against an enemy or danger.",
+                context: "The brave guide fought the alligator with a branch.",
+                exampleSentences: ["They ___ bravely against the pirates.", "We have ___ many jungle hazards."],
+                choices: ["fighted", "fought", "fighted", "foughter"]
+            },
+            {
+                base: "steal", past: "stole", participle: "stolen",
+                definition: "To take something without permission.",
+                context: "The monkey stole our sunglasses.",
+                exampleSentences: ["Someone ___ our treasure map!", "The ancient crown was ___ last night."],
+                choices: ["stealed", "stole", "stolen", "stolenen"]
+            },
+            {
+                base: "win", past: "won", participle: "won",
+                definition: "To achieve victory or be successful.",
+                context: "Our team won the swamp race.",
+                exampleSentences: ["She ___ the gold coin challenge.", "They have ___ the game three times."],
+                choices: ["winned", "won", "wonned", "wan"]
+            },
+            {
+                base: "break", past: "broke", participle: "broken",
+                definition: "To separate into pieces violently.",
+                context: "The old rope bridge broke.",
+                exampleSentences: ["I accidentally ___ the ancient vase.", "Our compass has ___."],
+                choices: ["breaked", "broke", "broken", "broked"]
+            },
+            {
+                base: "drive", past: "drove", participle: "driven",
+                definition: "To operate and guide a vehicle.",
+                context: "The ranger drove the rugged jeep.",
+                exampleSentences: ["We ___ all night to reach the temple.", "They have ___ for many hours."],
+                choices: ["drived", "drove", "driven", "droven"]
+            },
+            {
+                base: "speak", past: "spoke", participle: "spoken",
+                definition: "To say words or speak a language.",
+                context: "The elder spoke in an ancient tongue.",
+                exampleSentences: ["He ___ to us about the hidden trap.", "We have not ___ with the chief yet."],
+                choices: ["speaked", "spoke", "spoken", "spokenen"]
+            },
+            {
+                base: "take", past: "took", participle: "taken",
+                definition: "To lay hold of or reach for.",
+                context: "I took the gold coins and put them in my pouch.",
+                exampleSentences: ["She ___ a photograph of the flower.", "The relic has been ___ by a rival."],
+                choices: ["taked", "took", "taken", "tooken"]
+            },
+            {
+                base: "write", past: "wrote", participle: "written",
+                definition: "To mark letters on a surface.",
+                context: "The cartographer wrote a secret clue.",
+                exampleSentences: ["He ___ his name in the guestbook.", "I have ___ down the correct route."],
+                choices: ["writed", "wrote", "written", "wroten"]
+            },
+            {
+                base: "begin", past: "began", participle: "begun",
+                definition: "To start doing something.",
+                context: "The storm began as we climbed.",
+                exampleSentences: ["The explorer ___ her climb at dawn.", "The ritual has already ___."],
+                choices: ["beginned", "began", "begun", "begon"]
+            },
+            {
+                base: "drink", past: "drank", participle: "drunk",
+                definition: "To swallow a liquid.",
+                context: "We drank sweet coconut water.",
+                exampleSentences: ["They ___ pure water from the spring.", "We have already ___ all our tea."],
+                choices: ["drinked", "drank", "drunk", "dronk"]
+            },
+            {
+                base: "swim", past: "swam", participle: "swum",
+                definition: "To move through water.",
+                context: "We swam across the cool, quiet lagoon.",
+                exampleSentences: ["A giant fish ___ past our legs.", "They have ___ across the river."],
+                choices: ["swimmed", "swam", "swum", "swom"]
+            },
+            // --- NEW EXPANDED VERBS (B1/B2) ---
+            {
+                base: "draw", past: "drew", participle: "drawn",
+                definition: "To produce a picture on paper with pencils or pens.",
+                context: "The artist drew a map of the hidden pathways.",
+                exampleSentences: ["He ___ a sketch of the bird.", "They have ___ the escape routes."],
+                choices: ["drawed", "drew", "drawn", "drow"]
+            },
+            {
+                base: "build", past: "built", participle: "built",
+                definition: "To construct something by putting parts together.",
+                context: "The natives built a shelter near the stream.",
+                exampleSentences: ["They ___ a strong watchtower.", "We have ___ a reliable raft."],
+                choices: ["builded", "built", "builten", "bolt"]
+            },
+            {
+                base: "catch", past: "caught", participle: "caught",
+                definition: "To capture or intercept something in motion.",
+                context: "The fisherman caught three huge bass.",
+                exampleSentences: ["I ___ the falling key.", "They have ___ the runaway horse."],
+                choices: ["catched", "caught", "cotch", "caughten"]
+            },
+            {
+                base: "buy", past: "bought", participle: "bought",
+                definition: "To acquire something by paying money for it.",
+                context: "The merchants bought supplies at the local bazaar.",
+                exampleSentences: ["She ___ a rare crystal.", "We have ___ enough food for the trek."],
+                choices: ["buyed", "bought", "boughten", "bight"]
+            },
+            {
+                base: "freeze", past: "froze", participle: "frozen",
+                definition: "To turn into ice or become completely cold.",
+                context: "The water froze on the cold peak.",
+                exampleSentences: ["The lake ___ solid overnight.", "Our fingers are ___!"],
+                choices: ["freezed", "froze", "frozen", "fraz"]
+            },
+            {
+                base: "grow", past: "grew", participle: "grown",
+                definition: "To increase in size or develop naturally.",
+                context: "The rare vines grew rapidly around the trunk.",
+                exampleSentences: ["The flowers ___ quickly.", "She has ___ into a brave explorer."],
+                choices: ["growed", "grew", "grown", "grownen"]
+            },
+            {
+                base: "know", past: "knew", participle: "known",
+                definition: "To be aware of or possess information about.",
+                context: "The tribal guide knew the secret pass.",
+                exampleSentences: ["I ___ the path was safe.", "They have ___ the myth for generations."],
+                choices: ["knowed", "knew", "known", "knawn"]
+            },
+            {
+                base: "read", past: "read", participle: "read",
+                definition: "To look at and comprehend written words.",
+                context: "She read the ancient manuscript.",
+                exampleSentences: ["Yesterday, I ___ the warning sign.", "Have you ___ the guide book?"],
+                choices: ["readed", "read", "readen", "red"]
+            },
+            {
+                base: "sell", past: "sold", participle: "sold",
+                definition: "To exchange goods or services for money.",
+                context: "The traders sold spices to the expedition.",
+                exampleSentences: ["He ___ his spare compass.", "They have ___ the golden coin."],
+                choices: ["selled", "sold", "solden", "sald"]
+            },
+            {
+                base: "sing", past: "sang", participle: "sung",
+                definition: "To make musical sounds with the voice.",
+                context: "The forest birds sang sweet melodies at dawn.",
+                exampleSentences: ["We ___ around the campfire.", "The tribe has ___ this anthem for decades."],
+                choices: ["singed", "sang", "sung", "song"]
+            },
+            {
+                base: "sleep", past: "slept", participle: "slept",
+                definition: "To rest in a state of natural unconsciousness.",
+                context: "We slept inside the protective dome.",
+                exampleSentences: ["The dog ___ near the entrance.", "They have ___ for eight hours."],
+                choices: ["sleeped", "slept", "slepten", "slap"]
+            },
+            {
+                base: "throw", past: "threw", participle: "thrown",
+                definition: "To propel something through the air with force.",
+                context: "He threw the grappling hook over the canyon.",
+                exampleSentences: ["She ___ the coin into the well.", "The rider was ___ from the horse."],
+                choices: ["throwed", "threw", "thrown", "thrawn"]
+            }
+        ];
+
+        // --- VOCABULARY B1/B2 EMOTIONS DATASET ---
+        const b1VocabList = [
+            { word: "Anxious", def: "Feeling worried, nervous, or uneasy about an uncertain outcome.", ex: "She felt anxious before exploring the dark cavern." },
+            { word: "Overwhelmed", def: "Feeling overwhelmed by too many emotions or things to handle.", ex: "He was overwhelmed by the sudden noise of the jungle animals." },
+            { word: "Ecstatic", def: "Feeling or expressing overwhelming happiness or joyful excitement.", ex: "We were ecstatic when we discovered the treasure box." },
+            { word: "Melancholic", def: "Feeling or expressing deep, pensive, and reflective sadness.", ex: "The ancient ruins left her with a melancholic feeling." },
+            { word: "Apprehensive", def: "Anxious or fearful that something bad or unpleasant will happen.", ex: "They were apprehensive about crossing the old rope bridge." },
+            { word: "Devastated", def: "Feeling extremely shocked, sad, and emotionally destroyed.", ex: "He was devastated when he realized he had lost his map." },
+            { word: "Exhilarated", def: "Feeling extremely happy, animated, and full of energy.", ex: "The explorer felt exhilarated as she slid down the waterfall." },
+            { word: "Skeptical", def: "Not easily convinced; having doubts or reservations.", ex: "She was skeptical about the legend of the golden bird." }
+        ];
+
+        // --- DOLL DATA DESCRIPTIONS ---
+        const activeDolls = {
+            bunny: {
+                title: "The Adventurer",
+                desc: "An explorer doll wearing a beautifully shaded explorer hat, pink blushes, and a golden clover charm around her neck. Extremely cozy and calm.",
+                svgColor: "#A3C4BC"
+            },
+            monster: {
+                title: "The Monster",
+                desc: "A wild fuzzy hair look featuring yellow horns, claws, a big light-colored belly patch, and dinosaur claws for toes. Friendly but mischievous!",
+                svgColor: "#74C69D"
+            },
+            amnesia: {
+                title: "Amnesia",
+                desc: "Wears a large raincoat hoodie lined with dinosaur spikes, rain boots, and has a tiny blue tear falling down his left cheek. Looks super cozy.",
+                svgColor: "#5CA4A9"
+            },
+            cuckoo: {
+                title: "Cuckoo",
+                desc: "Wears a makeshift paper crown, has freckles, and sits down holding a giant pocket clock on a metal chain like a little time traveler.",
+                svgColor: "#D8B257"
+            },
+            staring: {
+                title: "Staring",
+                desc: "Cozy striped knit beanie, striped knit sweater, sitting down with crossed arms staring, accompanied by a tiny companion green dinosaur figure.",
+                svgColor: "#C18C5D"
+            },
+            nowhere: {
+                title: "Nowhere Safe",
+                desc: "Sits comfortably nestled inside a cardboard cargo box with striped shirt patterns and a striped party hat pointing up.",
+                svgColor: "#A9D6E5"
+            }
+        };
+
+        // --- STATE MANAGEMENT ---
+        const state = {
+            activeTab: 'tab-welcome',
+            activeToy: 'bunny',
+            playerName: 'Jane',
+            selectedAccent: 'en-US',
+            level: 1,
+            xp: 0,
+            coins: 10,
+            streak: 0,
+            longestStreak: 0,
+            currentStage: 0,
+            answersCorrect: 0,
+            answersTotal: 0,
+            startTime: null,
+            timeElapsed: 0,
+            timerInterval: null,
+            flashcardIndex: 0,
+            flashcardIsFlipped: false,
+            flashcardMasteredList: {},
+            filteredFlashcards: [...verbData],
+            failedVerbs: [],
+            currentChallengeType: '',
+            selectedAnswer: '',
+            matchLinks: {},
+            unscrambleUserOrder: [],
+            vocabCurrentPair: null,
+            writeallStage: 0,
+            previousMatchState: null,
+            previousUnscrambleState: null,
+            wordsearchGrid: [],
+            wordsearchSelectedCells: [],
+            wordsearchWords: [],
+            wordsearchFoundWords: []
+        };
+
+        // Initialize Audio context on first click
+        window.onload = function() {
+            initAudio();
+            renderToyPreviews();
+            selectToyDoll('bunny');
+            buildB1VocabSection();
+            resetVocabMiniGame();
+            updateHeaderUI();
+            regenerateWordsearch();
+            loadWriteallStage(0);
+
+            verbData.forEach(v => {
+                state.flashcardMasteredList[v.base] = false;
+            });
+        };
+
+        // --- WELCOME SCREEN FLOW ---
+        function startAdventureFromWelcome() {
+            const inputVal = document.getElementById('welcome-name-input').value.trim();
+            if (inputVal.length > 0) {
+                state.playerName = inputVal;
+                document.getElementById('header-explorer-name').innerText = state.playerName;
+                document.getElementById('player-name-input').value = state.playerName;
+            }
+            playSfx('victory');
+            
+            // Show global layout header
+            document.getElementById('global-header').classList.remove('hidden');
+            document.getElementById('global-header').classList.add('flex');
+
+            switchTab('tab-home');
+        }
+
+        // --- ACCENT SELECTOR HANDLER ---
+        function changeGlobalAccent(val) {
+            state.selectedAccent = val;
+            playSfx('click');
+        }
+
+        // --- PLAYER PROFILE HANDLER ---
+        function savePlayerName() {
+            const inputVal = document.getElementById('player-name-input').value.trim();
+            if (inputVal.length > 0) {
+                state.playerName = inputVal;
+                document.getElementById('header-explorer-name').innerText = state.playerName;
+                playSfx('coin');
+                alertInfo(`Profile name successfully updated to: <strong>${state.playerName}</strong>!`, "Profile Saved");
+            } else {
+                alertInfo("Please type a valid name for your explorer doll!", "Invalid Input");
+            }
+        }
+
+        // --- NAVIGATION TAB CONTROLLER ---
+        function switchTab(tabId) {
+            playSfx('click');
+            // Hide all tabs
+            document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = "nav-btn hover:bg-[#4A2810]/10 text-amber-950 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition";
+            });
+
+            // Show active tab
+            document.getElementById(tabId).classList.remove('hidden');
+            const navBtn = document.getElementById(`nav-${tabId}`);
+            if (navBtn) {
+                navBtn.className = "nav-btn bg-[#4A2810] text-white px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition";
+            }
+
+            state.activeTab = tabId;
+
+            // Trigger specific page events
+            if (tabId === 'tab-quiz') {
+                if (!state.startTime) {
+                    state.startTime = Date.now();
+                    startTimer();
+                }
+                loadStage(state.currentStage);
+            } else if (tabId === 'tab-flashcards') {
+                state.flashcardIsFlipped = false;
+                document.getElementById('deck-card-inner').classList.remove('flipped');
+                renderFlashcard();
+            } else if (tabId === 'tab-writeall') {
+                loadWriteallStage(state.writeallStage);
+            }
+        }
+
+        // --- TOY SELECTION HANDLERS ---
+        function renderToyPreviews() {
+            Object.keys(activeDolls).forEach(key => {
+                const el = document.getElementById(`svg-preview-${key}`);
+                if (el) el.innerHTML = getDollSVG(key);
+            });
+        }
+
+        function selectToyDoll(toyKey) {
+            playSfx('click');
+            state.activeToy = toyKey;
+            
+            document.querySelectorAll('.toy-card-btn').forEach(btn => {
+                btn.className = "toy-card-btn bg-white border-2 border-amber-900/10 p-2 rounded-2xl hover:bg-amber-50 transition flex flex-col items-center";
+            });
+            const activeCard = document.getElementById(`toy-btn-${toyKey}`);
+            if (activeCard) {
+                activeCard.className = "toy-card-btn bg-yellow-50 border-4 border-yellow-500 p-2 rounded-2xl transition flex flex-col items-center shadow-md";
+            }
+
+            const data = activeDolls[toyKey];
+            document.getElementById('box-doll-title').innerText = data.title;
+            document.getElementById('box-doll-desc').innerText = data.desc;
+
+            // Sync top header puck icon
+            document.getElementById('active-toy-puck').innerHTML = getDollSVG(toyKey, true);
+            document.getElementById('player-toy-badge').innerText = data.title;
+        }
+
+        // --- TIMER & XP SYSTEM ---
+        function startTimer() {
+            state.timerInterval = setInterval(() => {
+                state.timeElapsed = Math.floor((Date.now() - state.startTime) / 1000);
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (state.timerInterval) clearInterval(state.timerInterval);
+        }
+
+        function updateHeaderUI() {
+            document.getElementById('header-level').innerText = state.level;
+            document.getElementById('header-xp-bar').style.width = `${state.xp}%`;
+            document.getElementById('header-coins').innerText = state.coins;
+            document.getElementById('header-streak').innerText = `${state.streak} Streak`;
+            document.getElementById('header-progress').innerText = `${state.currentStage}/30 Verbs`;
+        }
+
+        function addXpAndCoins(xpGained, coinsGained) {
+            state.xp += xpGained;
+            state.coins += coinsGained;
+
+            if (state.xp >= 100) {
+                state.level += 1;
+                state.xp -= 100;
+                playSfx('levelUp');
+                alertInfo(`🎉 LEVEL UP! You are now a Level ${state.level} Legendary Explorer!`, "Explorer Accomplishment!");
+            }
+            updateHeaderUI();
+        }
+
+        // --- DOLL PROCEDURAL RENDERER ---
+        function getDollSVG(type, active = false) {
+            const color = activeDolls[type].svgColor;
+            let layers = '';
+
+            const headAndFace = `
+                <circle cx="50" cy="46" r="16" fill="url(#grad-head)" stroke="#4A2810" stroke-width="1.5" />
+                <ellipse cx="40" cy="52" rx="3.5" ry="2" fill="#E63946" opacity="0.5" />
+                <ellipse cx="60" cy="52" rx="3.5" ry="2" fill="#E63946" opacity="0.5" />
+                <circle cx="41" cy="49" r="0.6" fill="#724E33" />
+                <circle cx="43" cy="50" r="0.6" fill="#724E33" />
+                <circle cx="57" cy="50" r="0.6" fill="#724E33" />
+                <circle cx="59" cy="49" r="0.6" fill="#724E33" />
+                <ellipse cx="44" cy="45" rx="2.5" ry="3.5" fill="#212529" />
+                <ellipse cx="56" cy="45" rx="2.5" ry="3.5" fill="#212529" />
+                <circle cx="43.2" cy="44" r="1" fill="#FFF" />
+                <circle cx="55.2" cy="44" r="1" fill="#FFF" />
+                <circle cx="45" cy="46" r="0.5" fill="#FFF" />
+                <circle cx="57" cy="46" r="0.5" fill="#FFF" />
+                <path d="M 48,54 Q 50,53 52,54" stroke="#4A2810" stroke-width="1.5" fill="none" stroke-linecap="round" />
+            `;
+
+            if (type === 'bunny') {
+                layers = `
+                    <rect x="34" y="60" width="32" height="30" rx="10" fill="url(#grad-adventurer)" stroke="#4A2810" stroke-width="2" />
+                    <rect x="42" y="66" width="16" height="18" rx="5" fill="#FFF" opacity="0.3" />
+                    <circle cx="50" cy="74" r="6" fill="url(#grad-gold-medal)" stroke="#4A2810" stroke-width="1.5" />
+                    <path d="M 50,71 L 50,77 M 47,74 L 53,74" stroke="#4A2810" stroke-width="1" />
+                    <circle cx="34" cy="58" r="5" fill="#F4E0C1" stroke="#4A2810" stroke-width="1.5" />
+                    <circle cx="66" cy="58" r="5" fill="#F4E0C1" stroke="#4A2810" stroke-width="1.5" />
+                    <rect x="36" y="90" width="10" height="12" rx="5" fill="url(#grad-adventurer)" stroke="#4A2810" stroke-width="2" />
+                    <rect x="54" y="90" width="10" height="12" rx="5" fill="url(#grad-adventurer)" stroke="#4A2810" stroke-width="2" />
+                    <circle cx="41" cy="96" r="3" fill="#FAD2E1" />
+                    <circle cx="59" cy="96" r="3" fill="#FAD2E1" />
+                    ${headAndFace}
+                    <path d="M 32,32 C 32,14 68,14 68,32 Z" fill="url(#grad-pith-hat)" stroke="#4A2810" stroke-width="2" />
+                    <path d="M 31,29 Q 50,26 69,29 L 69,32 Q 50,29 31,32 Z" fill="#8C5E3C" stroke="#4A2810" stroke-width="1" />
+                    <ellipse cx="50" cy="33" rx="24" ry="4" fill="url(#grad-pith-hat)" stroke="#4A2810" stroke-width="1.8" />
+                `;
+            } else if (type === 'monster') {
+                layers = `
+                    <path d="M 32,62 Q 50,58 68,62 Q 74,78 68,90 Q 50,94 32,90 Q 26,78 32,62 Z" fill="url(#grad-monster-body)" stroke="#1B4332" stroke-width="2" />
+                    <circle cx="50" cy="76" r="10" fill="#FFE3E0" />
+                    <path d="M 28,66 C 24,68 28,78 32,74" stroke="#4A2810" stroke-width="2" fill="none" />
+                    <path d="M 72,66 C 76,68 72,78 68,74" stroke="#4A2810" stroke-width="2" fill="none" />
+                    <rect x="36" y="90" width="10" height="8" rx="3" fill="url(#grad-monster-body)" stroke="#1B4332" stroke-width="1.5" />
+                    <rect x="54" y="90" width="10" height="8" rx="3" fill="url(#grad-monster-body)" stroke="#1B4332" stroke-width="1.5" />
+                    <circle cx="38" cy="96" r="2" fill="#E6C594" />
+                    <circle cx="41" cy="96" r="2" fill="#E6C594" />
+                    <circle cx="44" cy="96" r="2" fill="#E6C594" />
+                    <circle cx="56" cy="96" r="2" fill="#E6C594" />
+                    <circle cx="59" cy="96" r="2" fill="#E6C594" />
+                    <circle cx="62" cy="96" r="2" fill="#E6C594" />
+                    ${headAndFace}
+                    <path d="M 34,40 Q 50,22 66,40 Q 69,45 61,43 Q 50,28 39,43 Q 31,45 34,40" fill="#403D39" />
+                    <polygon points="34,30 38,20 44,28" fill="url(#grad-gold-medal)" stroke="#4A2810" stroke-width="1.5" />
+                    <polygon points="66,30 62,20 56,28" fill="url(#grad-gold-medal)" stroke="#4A2810" stroke-width="1.5" />
+                `;
+            } else if (type === 'amnesia') {
+                layers = `
+                    <rect x="34" y="62" width="32" height="28" rx="10" fill="url(#grad-amnesia-hood)" stroke="#3B696D" stroke-width="2" />
+                    <path d="M 34,70 L 30,75 L 34,80" fill="url(#grad-amnesia-hood)" stroke="#4A2810" stroke-width="1.5" />
+                    <path d="M 66,70 L 70,75 L 66,80" fill="url(#grad-amnesia-hood)" stroke="#4A2810" stroke-width="1.5" />
+                    <rect x="38" y="90" width="8" height="10" fill="#C18C5D" stroke="#4A2810" stroke-width="1.5" />
+                    <rect x="54" y="90" width="8" height="10" fill="#C18C5D" stroke="#4A2810" stroke-width="1.5" />
+                    ${headAndFace}
+                    <circle cx="45" cy="49" r="1.5" fill="#3a86c8" />
+                    <path d="M 45,47.5 L 43.5,49 L 46.5,49 Z" fill="#3a86c8" />
+                    <path d="M 28,46 C 28,26 72,26 72,46 C 72,60 28,60 28,46 Z" fill="none" stroke="url(#grad-amnesia-hood)" stroke-width="6" />
+                    <polygon points="50,22 47,15 53,15" fill="#E63946" />
+                    <polygon points="38,28 33,23 40,23" fill="#E63946" />
+                    <polygon points="62,28 67,23 60,23" fill="#E63946" />
+                `;
+            } else if (type === 'cuckoo') {
+                layers = `
+                    <circle cx="50" cy="80" r="18" fill="url(#grad-cuckoo-dress)" stroke="#4A2810" stroke-width="1.5" />
+                    <circle cx="38" cy="92" r="6" fill="#F4E0C1" stroke="#4A2810" stroke-width="1.5" />
+                    <circle cx="62" cy="92" r="6" fill="#F4E0C1" stroke="#4A2810" stroke-width="1.5" />
+                    ${headAndFace}
+                    <path d="M 32,38 Q 50,18 68,38 Q 72,44 65,42 Q 50,28 35,42 Q 28,44 32,38" fill="#B5838D" />
+                    <polygon points="36,28 42,16 50,24 58,16 64,28" fill="url(#grad-gold-medal)" stroke="#4A2810" stroke-width="2" />
+                    <path d="M 42,62 Q 50,72 58,62" fill="none" stroke="#4A2810" stroke-width="1.5" />
+                    <circle cx="50" cy="74" r="8" fill="#FFF" stroke="url(#grad-gold-medal)" stroke-width="2.5" />
+                    <circle cx="43" cy="76" r="3.5" fill="#F4E0C1" />
+                    <circle cx="57" cy="76" r="3.5" fill="#F4E0C1" />
+                `;
+            } else if (type === 'staring') {
+                layers = `
+                    <rect x="34" y="64" width="32" height="24" rx="8" fill="#C18C5D" stroke="#4A2810" stroke-width="1.5" />
+                    <rect x="34" y="70" width="32" height="4" fill="#ECE0D1" />
+                    <rect x="34" y="78" width="32" height="4" fill="#ECE0D1" />
+                    <rect x="38" y="72" width="24" height="6" rx="3" fill="#7F5539" stroke="#4A2810" stroke-width="1.5" />
+                    <rect x="36" y="88" width="10" height="8" rx="2" fill="#ECE0D1" stroke="#4A2810" stroke-width="1" />
+                    <rect x="54" y="88" width="10" height="8" rx="2" fill="#ECE0D1" stroke="#4A2810" stroke-width="1" />
+                    ${headAndFace}
+                    <path d="M 30,35 Q 50,12 70,35 Z" fill="#606C38" stroke="#4A2810" stroke-width="1.5" />
+                    <circle cx="50" cy="18" r="4" fill="#DDA15E" />
+                    <rect x="28" y="31" width="44" height="6" rx="2" fill="#DDA15E" stroke="#4A2810" stroke-width="1" />
+                    <g transform="translate(68, 70) scale(0.3)">
+                        <rect x="10" y="30" width="25" height="30" rx="10" fill="#4895EF" />
+                        <circle cx="15" cy="25" r="5" fill="#4895EF" />
+                        <rect x="8" y="55" width="6" height="15" fill="#4895EF" />
+                        <rect x="26" y="55" width="6" height="15" fill="#4895EF" />
+                    </g>
+                `;
+            } else if (type === 'nowhere') {
+                layers = `
+                    <rect x="24" y="68" width="52" height="24" fill="url(#grad-cardboard)" stroke="#4A2810" stroke-width="2.5" />
+                    <polygon points="24,68 14,58 34,58 24,68" fill="#B08968" stroke="#4A2810" stroke-width="2" />
+                    <polygon points="76,68 86,58 66,58 76,68" fill="#B08968" stroke="#4A2810" stroke-width="2" />
+                    <rect x="36" y="54" width="28" height="15" fill="#457B9D" stroke="#4A2810" stroke-width="1.5" />
+                    <rect x="36" y="58" width="28" height="3" fill="#FFF" />
+                    <rect x="36" y="64" width="28" height="3" fill="#FFF" />
+                    ${headAndFace}
+                    <path d="M 32,38 Q 50,22 68,38 Q 71,43 64,41 Q 50,28 36,41 Q 29,43 32,38" fill="#2D3142" />
+                    <polygon points="40,24 50,3 60,24" fill="#E63946" stroke="#4A2810" stroke-width="2" />
+                    <polygon points="43,18 57,18 50,24" fill="#FFF" />
+                    <polygon points="46,10 54,10 50,15" fill="#FFF" />
+                `;
+            }
+
+            return `
+                <svg width="100%" height="100%" viewBox="0 0 100 102" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="50" cy="98" rx="26" ry="4" fill="rgba(0,0,0,0.15)" />
+                    ${layers}
+                </svg>
+            `;
+        }
+
+        // --- SVGS ENGINES FOR VERB ACTION ILLUSTRATIONS (Tactile 3D Volumetric styles) ---
+        function getVerbIconSVG(verbBase) {
+            let svgContent = '';
+            
+            switch (verbBase.toLowerCase()) {
+                case 'seek': // Magnifying glass searching a sparkling star
+                    svgContent = `
+                        <!-- Specular glow star -->
+                        <polygon points="45,35 47,41 53,41 48,45 50,51 45,47 40,51 42,45 37,41 43,41" fill="url(#grad-gold-medal)"/>
+                        <!-- Shaded 3D magnifying ring -->
+                        <circle cx="45" cy="45" r="20" fill="none" stroke="#1B4332" stroke-width="4.5"/>
+                        <circle cx="45" cy="45" r="18" fill="none" stroke="#52B788" stroke-width="1.5" opacity="0.6"/>
+                        <!-- Leather handle -->
+                        <line x1="59" y1="59" x2="80" y2="80" stroke="#4A2810" stroke-width="6.5" stroke-linecap="round"/>
+                        <line x1="59" y1="59" x2="80" y2="80" stroke="#8C5E3C" stroke-width="3" stroke-linecap="round"/>
+                    `;
+                    break;
+                case 'hide': // Shy forest eyes peeking behind a 3D-shaded leaf
+                    svgContent = `
+                        <!-- Dark background behind leaf -->
+                        <path d="M 10,80 Q 50,10 90,80 Z" fill="#1B4332" stroke="#4A2810" stroke-width="2" />
+                        <!-- Deep volumetric eyes peeking -->
+                        <ellipse cx="40" cy="55" rx="5.5" ry="3" fill="#000"/>
+                        <circle cx="39.5" cy="54" r="1.5" fill="#FFF"/>
+                        <ellipse cx="60" cy="55" rx="5.5" ry="3" fill="#000"/>
+                        <circle cx="59.5" cy="54" r="1.5" fill="#FFF"/>
+                        <!-- Glossy green leaf overlay -->
+                        <path d="M 12,80 Q 50,22 88,80 Z" fill="url(#grad-monster-body)" opacity="0.9" />
+                        <path d="M 50,22 L 50,80" stroke="#1B4332" stroke-width="2" />
+                    `;
+                    break;
+                case 'dig': // Golden spade shovel digging into a mound of earth
+                    svgContent = `
+                        <!-- Earth with radial color depth -->
+                        <ellipse cx="50" cy="80" rx="40" ry="12" fill="#8C5E3C" stroke="#4A2810" stroke-width="2" />
+                        <ellipse cx="50" cy="80" rx="30" ry="6" fill="#A68334" opacity="0.4" />
+                        <!-- Shovel with metallic sheen -->
+                        <path d="M 40,25 L 45,25 L 45,55 L 35,60 L 50,82 L 65,60 L 55,55 L 55,25 L 60,25" fill="none" stroke="#4A2810" stroke-width="3" />
+                        <path d="M 35,60 L 50,82 L 65,60 Z" fill="url(#grad-metal-steel)" stroke="#4A2810" stroke-width="1" />
+                    `;
+                    break;
+                case 'find': // Glowing open treasure chest spilling gold coins
+                    svgContent = `
+                        <rect x="25" y="55" width="50" height="25" fill="#8C5E3C" stroke="#4A2810" stroke-width="3" />
+                        <circle cx="35" cy="50" r="7" fill="url(#grad-gold-medal)" stroke="#4A2810" stroke-width="1" />
+                        <circle cx="50" cy="48" r="7" fill="url(#grad-gold-medal)" stroke="#4A2810" stroke-width="1" />
+                        <circle cx="65" cy="50" r="7" fill="url(#grad-gold-medal)" stroke="#4A2810" stroke-width="1" />
+                        <path d="M 25,45 C 25,25 75,25 75,45 Z" fill="url(#grad-cardboard)" stroke="#4A2810" stroke-width="3" />
+                    `;
+                    break;
+                case 'choose': // A crossroads signpost with colorful directions
+                    svgContent = `
+                        <rect x="46" y="20" width="6" height="60" fill="#8C5E3C" stroke="#4A2810" stroke-width="2" />
+                        <path d="M 15,30 L 47,30 L 47,42 L 15,42 Z" fill="#E63946" stroke="#4A2810" stroke-width="2" />
+                        <polygon points="15,30 5,36 15,42" fill="#E63946" stroke="#4A2810" stroke-width="2" />
+                        <path d="M 53,48 L 85,48 L 85,60 L 53,60 Z" fill="#52B788" stroke="#4A2810" stroke-width="2" />
+                        <polygon points="85,48 95,54 85,60" fill="#52B788" stroke="#4A2810" stroke-width="2" />
+                    `;
+                    break;
+                case 'fly': // A cute cloud with soaring angel/bird wings
+                    svgContent = `
+                        <path d="M 25,60 A 15,15 0 0,1 50,45 A 20,20 0 0,1 80,60 Z" fill="#EFE4CE" />
+                        <!-- Wing Left -->
+                        <path d="M 35,50 Q 15,25 10,45 Q 15,55 35,50" fill="#FFF" stroke="#4A2810" stroke-width="2"/>
+                        <!-- Wing Right -->
+                        <path d="M 65,50 Q 85,25 90,45 Q 85,55 65,50" fill="#FFF" stroke="#4A2810" stroke-width="2"/>
+                    `;
+                    break;
+                case 'run': // Fast running shoe with dynamic speed lines
+                    svgContent = `
+                        <!-- Speed lines -->
+                        <line x1="8" y1="40" x2="28" y2="40" stroke="#E63946" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="12" y1="50" x2="24" y2="50" stroke="#E63946" stroke-width="4" stroke-linecap="round"/>
+                        <!-- Sneaker silhouette with 3D gradient -->
+                        <path d="M 35,65 Q 45,35 60,35 L 85,55 Q 90,65 80,65 L 35,65 Z" fill="url(#grad-amnesia-hood)" stroke="#4A2810" stroke-width="3" />
+                        <circle cx="45" cy="65" r="5" fill="#FFF"/>
+                        <circle cx="75" cy="65" r="5" fill="#FFF"/>
+                    `;
+                    break;
+                case 'fight': // Two crossed shiny adventure swords with hit stars
+                    svgContent = `
+                        <!-- Sword 1 -->
+                        <line x1="20" y1="80" x2="80" y2="20" stroke="#4A2810" stroke-width="6.5" stroke-linecap="round" />
+                        <line x1="20" y1="80" x2="80" y2="20" stroke="url(#grad-metal-steel)" stroke-width="3.5" stroke-linecap="round" />
+                        <!-- Sword 2 -->
+                        <line x1="80" y1="80" x2="20" y2="20" stroke="#4A2810" stroke-width="6.5" stroke-linecap="round" />
+                        <line x1="80" y1="80" x2="20" y2="20" stroke="url(#grad-metal-steel)" stroke-width="3.5" stroke-linecap="round" />
+                        <!-- Clash glow star -->
+                        <polygon points="50,38 54,46 62,50 54,54 50,62 46,54 38,50 46,46" fill="url(#grad-gold-medal)" stroke="#4A2810" stroke-width="1" />
+                    `;
+                    break;
+                case 'steal': // Mask and money sack
+                    svgContent = `
+                        <rect x="20" y="38" width="60" height="24" rx="12" fill="#2D3142" stroke="#4A2810" stroke-width="2" />
+                        <circle cx="35" cy="50" r="5" fill="#FFF" />
+                        <circle cx="35" cy="50" r="2" fill="#000" />
+                        <circle cx="65" cy="50" r="5" fill="#FFF" />
+                        <circle cx="65" cy="50" r="2" fill="#000" />
+                        <ellipse cx="50" cy="78" rx="14" ry="10" fill="url(#grad-gold-medal)" stroke="#4A2810" stroke-width="2.5" />
+                        <text x="46" y="81" font-family="Fredoka" font-weight="900" font-size="11" fill="#4A2810">$</text>
+                    `;
+                    break;
+                case 'win': // Gleaming gold trophy cup with a star
+                    svgContent = `
+                        <path d="M 30,25 L 70,25 L 65,55 Q 50,70 35,55 Z" fill="url(#grad-gold-medal)" stroke="#4A2810" stroke-width="3" />
+                        <path d="M 30,35 Q 18,40 30,45" fill="none" stroke="#4A2810" stroke-width="3.5" />
+                        <path d="M 70,35 Q 82,40 70,45" fill="none" stroke="#4A2810" stroke-width="3.5" />
+                        <rect x="42" y="65" width="16" height="15" fill="#8C5E3C" stroke="#4A2810" stroke-width="2" />
+                        <rect x="35" y="78" width="30" height="6" rx="2" fill="#4A2810" />
+                    `;
+                    break;
+                case 'break': // A broken heart split neatly down the middle
+                    svgContent = `
+                        <path d="M 50,75 C 20,55 20,30 40,30 C 50,30 50,45 50,45" fill="#E63946" stroke="#4A2810" stroke-width="1.5" />
+                        <g transform="translate(4, -2)">
+                            <path d="M 50,75 C 80,55 80,30 60,30 C 50,30 50,45 50,45" fill="#E63946" stroke="#4A2810" stroke-width="1.5" />
+                        </g>
+                        <path d="M 48,32 L 53,44 L 46,56 L 52,76" fill="none" stroke="#FCFAF6" stroke-width="3.5" stroke-linecap="round" />
+                    `;
+                    break;
+                case 'drive': // Steering wheel
+                    svgContent = `
+                        <circle cx="50" cy="50" r="35" fill="none" stroke="url(#grad-cardboard)" stroke-width="6.5" />
+                        <circle cx="50" cy="50" r="35" fill="none" stroke="#4A2810" stroke-width="1.5" />
+                        <circle cx="50" cy="50" r="8" fill="url(#grad-pith-hat)" stroke="#4A2810" stroke-width="2" />
+                        <line x1="50" y1="15" x2="50" y2="42" stroke="#4A2810" stroke-width="5" />
+                        <line x1="15" y1="50" x2="42" y2="50" stroke="#4A2810" stroke-width="5" />
+                        <line x1="85" y1="50" x2="58" y2="50" stroke="#4A2810" stroke-width="5" />
+                    `;
+                    break;
+                case 'speak': // Speech bubble with sound waves
+                    svgContent = `
+                        <rect x="20" y="25" width="60" height="40" rx="15" fill="url(#grad-amnesia-hood)" stroke="#4A2810" stroke-width="3.5" />
+                        <polygon points="40,64 50,78 55,64" fill="url(#grad-amnesia-hood)" stroke="#4A2810" stroke-width="3.5" />
+                        <circle cx="38" cy="45" r="2.5" fill="#FFF"/>
+                        <circle cx="50" cy="45" r="2" fill="#FFF"/>
+                        <circle cx="62" cy="45" r="2" fill="#FFF"/>
+                    `;
+                    break;
+                case 'take': // Hand picking up crystal
+                    svgContent = `
+                        <polygon points="50,60 65,72 58,90 42,90 35,72" fill="#5CA4A9" stroke="#4A2810" stroke-width="2.5" />
+                        <polygon points="50,60 50,90 42,90 35,72" fill="#FFF" opacity="0.3" />
+                        <path d="M 50,15 L 50,45 C 45,45 42,48 45,52 Q 50,56 55,52 Z" fill="#F4E0C1" stroke="#4A2810" stroke-width="2.5" />
+                    `;
+                    break;
+                case 'write': // Quill writing on parchment
+                    svgContent = `
+                        <rect x="25" y="25" width="50" height="60" rx="4" fill="#FDFBF7" stroke="#4A2810" stroke-width="2.5" />
+                        <line x1="35" y1="40" x2="65" y2="40" stroke="#8C5E3C" stroke-width="2.5" />
+                        <line x1="35" y1="52" x2="65" y2="52" stroke="#8C5E3C" stroke-width="2.5" />
+                        <path d="M 75,15 Q 60,35 45,70" fill="none" stroke="#1B4332" stroke-width="4.5" stroke-linecap="round" />
+                    `;
+                    break;
+                case 'begin': // Start flag
+                    svgContent = `
+                        <rect x="25" y="20" width="6" height="65" fill="#4A2810" stroke="#4A2810" stroke-width="1" />
+                        <path d="M 31,20 L 75,32 L 31,44 Z" fill="url(#grad-monster-body)" stroke="#1B4332" stroke-width="2.5" />
+                        <circle cx="50" cy="32" r="2.5" fill="#FFF" />
+                    `;
+                    break;
+                case 'drink': // Coconut cocktail
+                    svgContent = `
+                        <circle cx="50" cy="55" r="25" fill="#4A2810" stroke="#000" stroke-width="1.5" />
+                        <ellipse cx="50" cy="35" rx="20" ry="10" fill="#FCFAF6" stroke="#4A2810" stroke-width="1.5" />
+                        <line x1="45" y1="18" x2="60" y2="50" stroke="#E63946" stroke-width="4.5" stroke-linecap="round" />
+                    `;
+                    break;
+                case 'swim': // Diving goggles on waves
+                    svgContent = `
+                        <path d="M 10,70 Q 30,60 50,70 T 90,70" fill="none" stroke="#3a86c8" stroke-width="4" stroke-linecap="round" />
+                        <path d="M 10,80 Q 30,70 50,80 T 90,80" fill="none" stroke="#3a86c8" stroke-width="4" stroke-linecap="round" />
+                        <rect x="30" y="40" width="40" height="18" rx="8" fill="url(#grad-amnesia-hood)" stroke="#4A2810" stroke-width="2.5" />
+                        <circle cx="40" cy="49" r="6.5" fill="#FFF" opacity="0.5" />
+                        <circle cx="60" cy="49" r="6.5" fill="#FFF" opacity="0.5" />
+                    `;
+                    break;
+                case 'draw': // Pencil drawing
+                    svgContent = `
+                        <rect x="20" y="20" width="60" height="60" rx="10" fill="url(#grad-cardboard)" stroke="#4A2810" stroke-width="2"/>
+                        <path d="M 30,60 Q 50,30 70,60" stroke="#1B4332" stroke-width="2.5" fill="none" />
+                        <path d="M 35,60 L 50,82 L 65,60 Z" fill="url(#grad-metal-steel)" stroke="#4A2810" stroke-width="1" />
+                    `;
+                    break;
+                case 'build': // Toy building blocks
+                    svgContent = `
+                        <rect x="20" y="55" width="25" height="25" rx="4" fill="url(#grad-terracotta)" stroke="#4A2810" stroke-width="2"/>
+                        <rect x="55" y="55" width="25" height="25" rx="4" fill="url(#grad-adventurer)" stroke="#4A2810" stroke-width="2"/>
+                        <rect x="35" y="25" width="30" height="25" rx="4" fill="url(#grad-gold-medal)" stroke="#4A2810" stroke-width="2"/>
+                    `;
+                    break;
+                case 'catch': // Butterfly net
+                    svgContent = `
+                        <path d="M 25,60 C 20,40 40,30 50,45 C 60,30 80,40 75,60 C 70,75 30,75 25,60 Z" fill="#8C5E3C" stroke="#4A2810" stroke-width="2.5" />
+                        <circle cx="50" cy="40" r="10" fill="#FFF" stroke="#4A2810" stroke-width="2" />
+                    `;
+                    break;
+                case 'buy': // Price tag and coin
+                    svgContent = `
+                        <rect x="35" y="20" width="30" height="45" rx="5" fill="url(#grad-gold-medal)" stroke="#4A2810" stroke-width="2.5" transform="rotate(15 50 42)" />
+                        <circle cx="50" cy="30" r="3" fill="#FAF6EE" />
+                        <text x="43" y="52" font-family="Fredoka" font-weight="900" font-size="16" fill="#4A2810" transform="rotate(15 50 42)">$</text>
+                    `;
+                    break;
+                case 'freeze': // Ice cube
+                    svgContent = `
+                        <rect x="25" y="25" width="50" height="50" rx="10" fill="url(#grad-ice-cube)" stroke="#4A2810" stroke-width="3" />
+                        <path d="M 50,35 L 50,65 M 35,50 L 65,50" stroke="#FFF" stroke-width="2" stroke-linecap="round" />
+                    `;
+                    break;
+                case 'grow': // Plant growing
+                    svgContent = `
+                        <ellipse cx="50" cy="85" rx="35" ry="10" fill="#8C5E3C" stroke="#4A2810" stroke-width="2" />
+                        <path d="M 50,85 Q 45,55 52,30" stroke="#52B788" stroke-width="3" fill="none" stroke-linecap="round" />
+                    `;
+                    break;
+                case 'know': // Brain glow
+                    svgContent = `
+                        <circle cx="50" cy="45" r="22" fill="url(#grad-brain-glow)" stroke="#4A2810" stroke-width="2.5" />
+                    `;
+                    break;
+                case 'read': // Open book
+                    svgContent = `
+                        <rect x="20" y="25" width="60" height="50" rx="4" fill="#FCFAF6" stroke="#4A2810" stroke-width="2.5" />
+                        <line x1="30" y1="40" x2="70" y2="40" stroke="#8C5E3C" stroke-width="2.5" />
+                    `;
+                    break;
+                case 'sell': // Sale tag
+                    svgContent = `
+                        <rect x="25" y="30" width="50" height="30" rx="6" fill="url(#grad-terracotta)" stroke="#4A2810" stroke-width="2.5" />
+                        <text x="32" y="50" font-family="Fredoka" font-weight="900" font-size="14" fill="#FFF">SALE</text>
+                    `;
+                    break;
+                case 'sing': // Music notes
+                    svgContent = `
+                        <path d="M30,30 L70,20 L70,60 M30,70 L30,40" stroke="#4A2810" stroke-width="3" fill="none" />
+                        <circle cx="25" cy="70" r="8" fill="#1B4332" />
+                        <circle cx="65" cy="60" r="8" fill="#1B4332" />
+                    `;
+                    break;
+                case 'sleep': // Sleeping moon
+                    svgContent = `
+                        <path d="M30,30 A30,30 0 1,0 70,70 A22,22 0 1,1 30,30 Z" fill="url(#grad-gold-medal)" stroke="#4A2810" stroke-width="2" />
+                    `;
+                    break;
+                case 'throw': // Throwing ball
+                    svgContent = `
+                        <circle cx="30" cy="70" r="10" fill="url(#grad-terracotta)" stroke="#4A2810" stroke-width="2" />
+                        <path d="M35,65 Q60,30 85,30" stroke="#4A2810" stroke-width="3" stroke-dasharray="5,5" fill="none" />
+                    `;
+                    break;
+                default:
+                    svgContent = `<circle cx="50" cy="50" r="30" fill="url(#grad-gold-medal)" />`;
+            }
+
+            return `
+                <svg width="100%" height="100%" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    ${svgContent}
+                </svg>
+            `;
+        }
+
+        // --- VERB GAME STAGES LOOP ---
+        function loadStage(stageIndex) {
+            if (stageIndex >= 30) {
+                stopTimer();
+                switchScreen('victory-screen');
+                return;
+            }
+            
+            state.currentStage = stageIndex;
+            updateHeaderUI();
+
+            const mapPercent = ((stageIndex + 1) / 30) * 100;
+            document.getElementById('map-progress-fill').style.width = `${mapPercent}%`;
+            document.getElementById('map-progress-text').innerText = `Stage ${stageIndex + 1} of 30`;
+
+            const verb = verbData[stageIndex];
+            document.getElementById('current-verb-name').innerHTML = `${verb.base.toUpperCase()}`;
+            document.getElementById('current-verb-definition').innerText = `"${verb.definition}" (Context: ${verb.context})`;
+
+            document.getElementById('quiz-verb-illustration').innerHTML = getVerbIconSVG(verb.base);
+
+            document.getElementById('btn-check-answer').classList.remove('hidden');
+            document.getElementById('btn-next-stage').classList.add('hidden');
+            document.getElementById('game-feedback-area').innerHTML = '';
+
+            const challengeTypes = ['mcq', 'fill', 'sentence', 'match', 'unscramble'];
+            const type = challengeTypes[stageIndex % challengeTypes.length];
+            state.currentChallengeType = type;
+
+            const badge = document.getElementById('challenge-type-badge');
+            if (type === 'mcq') badge.innerText = "MULTIPLE CHOICE";
+            else if (type === 'fill') badge.innerText = "FORM FILLER";
+            else if (type === 'sentence') badge.innerText = "SENTENCE MAKER";
+            else if (type === 'match') badge.innerText = "MATCH THE FORMS";
+            else if (type === 'unscramble') badge.innerText = "UNSCRAMBLE LETTERS";
+
+            state.previousMatchState = null;
+            state.previousUnscrambleState = null;
+
+            renderChallengeInteractiveArea(verb, type);
+        }
+
+        function renderChallengeInteractiveArea(verb, type) {
+            const container = document.getElementById('gameplay-interactive-zone');
+            container.innerHTML = '';
+
+            if (type === 'mcq') {
+                const choices = [...verb.choices];
+                if (!choices.includes(verb.past)) choices[0] = verb.past;
+                if (!choices.includes(verb.participle)) choices[1] = verb.participle;
+                
+                const shuffled = choices.sort(() => Math.random() - 0.5);
+
+                let html = `<p class="text-sm text-[#4A2810] font-bold mb-3">Identify correct <strong class="text-emerald-800">Past Simple</strong> form of this verb:</p>`;
+                html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">`;
+                shuffled.forEach((opt, idx) => {
+                    html += `
+                        <button onclick="selectMcqOption(this, '${opt}')" class="mcq-option-btn bg-white hover:bg-amber-100 p-4 rounded-xl border-2 border-amber-900/10 text-left font-bold text-amber-950 transition flex items-center justify-between">
+                            <span>${idx + 1}. ${opt}</span>
+                            <span class="indicator-dot w-4 h-4 rounded-full border-2 border-amber-400"></span>
+                        </button>
+                    `;
+                });
+                html += `</div>`;
+                container.innerHTML = html;
+                state.selectedAnswer = '';
+
+            } else if (type === 'fill') {
+                container.innerHTML = `
+                    <p class="text-sm text-amber-950 font-bold mb-4">Complete both past tense shapes to restore the artifact:</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-xl border-2 border-amber-900/10">
+                            <label class="block text-xs font-black uppercase text-amber-700 mb-1">Past Simple of "${verb.base.toUpperCase()}"</label>
+                            <input id="fill-past-input" type="text" placeholder="Type past simple shape..." class="w-full p-2.5 rounded-lg border-2 border-amber-300 font-bold text-base focus:outline-none" />
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border-2 border-amber-900/10">
+                            <label class="block text-xs font-black uppercase text-amber-700 mb-1">Past Participle of "${verb.base.toUpperCase()}"</label>
+                            <input id="fill-participle-input" type="text" placeholder="Type past participle..." class="w-full p-2.5 rounded-lg border-2 border-amber-300 font-bold text-base focus:outline-none" />
+                        </div>
+                    </div>
+                `;
+
+            } else if (type === 'sentence') {
+                const chosenSentenceIdx = state.currentStage % 2; 
+                const fullSentence = verb.exampleSentences[chosenSentenceIdx];
+                const correctWord = (chosenSentenceIdx === 0) ? verb.past : verb.participle;
+                state.sentenceCorrectWord = correctWord;
+
+                container.innerHTML = `
+                    <p class="text-sm text-amber-950 font-bold mb-3">Complete Explorer's daily journal log:</p>
+                    <div class="bg-white p-5 rounded-2xl border-2 border-amber-900/10 shadow-sm text-center">
+                        <span class="text-xs sm:text-sm italic text-amber-900">
+                            "${fullSentence.replace('___', '<span class="px-6 py-1 bg-yellow-100 border-b-2 border-amber-800 text-emerald-950 font-black not-italic inline-block mx-1 rounded min-w-[100px]" id="sentence-blank-space">?</span>')}"
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 mt-4">
+                        ${[verb.base, verb.past, verb.participle].sort(() => Math.random() - 0.5).map(word => `
+                            <button onclick="selectSentenceWord(this, '${word}')" class="sentence-word-btn bg-amber-100 hover:bg-emerald-800 hover:text-white p-3 rounded-xl border border-amber-900/20 font-bold text-amber-950 text-xs sm:text-sm transition font-mono">
+                                ${word}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+                state.selectedAnswer = '';
+
+            } else if (type === 'match') {
+                state.matchState = { selectedForm: null, selectedTarget: null };
+
+                const leftForms = [
+                    { key: 'Base Form', word: verb.base },
+                    { key: 'Past Simple', word: verb.past },
+                    { key: 'Past Participle', word: verb.participle }
+                ].sort(() => Math.random() - 0.5);
+
+                const rightTargets = [
+                    { key: 'Base Form', description: 'Infinitive starting action' },
+                    { key: 'Past Simple', description: 'Completed past action' },
+                    { key: 'Past Participle', description: 'Used with has/have/had' }
+                ].sort(() => Math.random() - 0.5);
+
+                let html = `<p class="text-sm text-amber-950 font-bold mb-3">Link each shape to its correct grammatical function:</p>`;
+                html += `<div class="grid grid-cols-2 gap-4">`;
+                
+                html += `<div class="space-y-2">`;
+                leftForms.forEach(form => {
+                    html += `
+                        <button id="match-src-${form.key}" onclick="selectMatchSource('${form.key}', '${form.word}')" class="match-src-btn w-full bg-white p-2.5 rounded-xl border-2 border-amber-900/10 text-left font-bold text-emerald-800 transition">
+                            <span class="text-[10px] uppercase text-amber-700 block">${form.key}</span>
+                            <span class="text-sm sm:text-base">${form.word}</span>
+                        </button>
+                    `;
+                });
+                html += `</div>`;
+
+                html += `<div class="space-y-2">`;
+                rightTargets.forEach(target => {
+                    html += `
+                        <button id="match-tgt-${target.key}" onclick="selectMatchTarget('${target.key}')" class="match-tgt-btn w-full bg-white p-2.5 rounded-xl border-2 border-amber-900/10 text-left transition">
+                            <span class="text-[10px] font-black uppercase text-amber-700 block">${target.key}</span>
+                            <span class="text-[10px] text-amber-900 font-medium">${target.description}</span>
+                            <div class="mt-1 font-bold text-emerald-800 text-xs italic" id="match-label-for-${target.key}">[ Unlinked ]</div>
+                        </button>
+                    `;
+                });
+                html += `</div>`;
+
+                html += `</div>`;
+                container.innerHTML = html;
+                state.matchLinks = {};
+
+            } else if (type === 'unscramble') {
+                const letters = verb.past.split('');
+                const shuffledLetters = [...letters].sort(() => Math.random() - 0.5);
+                state.unscrambleTarget = verb.past;
+                state.unscrambleUserOrder = [];
+
+                let html = `<p class="text-sm text-amber-950 font-bold mb-3">Unscramble letters to match the <strong class="text-emerald-800">Past Simple</strong> form:</p>`;
+                
+                html += `<div class="flex justify-center gap-1 mb-6 min-h-[48px] p-2 bg-amber-900/10 rounded-xl" id="unscramble-slots-row">`;
+                for(let i=0; i<letters.length; i++) {
+                    html += `<div class="unscramble-slot w-9 h-9 border-2 border-dashed border-amber-900/40 rounded-lg flex items-center justify-center font-black text-sm text-emerald-800 bg-white"></div>`;
+                }
+                html += `</div>`;
+
+                html += `<div class="flex justify-center flex-wrap gap-1.5" id="unscramble-pool-row">`;
+                shuffledLetters.forEach((l, idx) => {
+                    html += `
+                        <button onclick="pressUnscrambleLetter(this, '${l}', ${idx})" class="letter-tile-btn w-10 h-10 bg-white hover:bg-yellow-100 rounded-lg border-2 border-amber-950/20 font-black text-base text-amber-950 shadow-sm transition font-mono">
+                            ${l}
+                        </button>
+                    `;
+                });
+                html += `</div>`;
+                
+                html += `
+                    <div class="text-center mt-3">
+                        <button onclick="resetUnscramble()" class="text-xs font-bold text-amber-800 underline hover:text-amber-950">
+                            Clear and Restart
+                        </button>
+                    </div>
+                `;
+
+                container.innerHTML = html;
+            }
+        }
+
+        // --- SELECTION UTILITIES ---
+        function selectMcqOption(elem, val) {
+            playSfx('click');
+            state.selectedAnswer = val;
+            document.querySelectorAll('.mcq-option-btn').forEach(b => {
+                b.className = "mcq-option-btn bg-white hover:bg-amber-100 p-4 rounded-xl border-2 border-amber-900/10 text-left font-bold text-amber-950 transition flex items-center justify-between";
+                b.querySelector('.indicator-dot').className = "indicator-dot w-4 h-4 rounded-full border-2 border-amber-400";
+            });
+            elem.className = "mcq-option-btn bg-amber-100 p-4 rounded-xl border-2 border-emerald-700 text-left font-bold text-amber-950 transition flex items-center justify-between shadow-inner";
+            elem.querySelector('.indicator-dot').className = "indicator-dot w-4 h-4 rounded-full bg-emerald-700 border-2 border-emerald-900";
+        }
+
+        function selectSentenceWord(elem, val) {
+            playSfx('click');
+            state.selectedAnswer = val;
+            document.querySelectorAll('.sentence-word-btn').forEach(b => {
+                b.className = "sentence-word-btn bg-amber-100 hover:bg-emerald-800 hover:text-white p-3 rounded-xl border border-amber-900/20 font-bold text-amber-950 text-xs sm:text-sm transition font-mono";
+            });
+            elem.className = "sentence-word-btn bg-emerald-700 text-white p-3 rounded-xl border border-emerald-900 font-bold text-xs sm:text-sm transition font-mono";
+            document.getElementById('sentence-blank-space').innerText = val;
+        }
+
+        function selectMatchSource(key, word) {
+            playSfx('click');
+            state.previousMatchState = {
+                selectedForm: state.matchState.selectedForm,
+                selectedTarget: state.matchState.selectedTarget,
+                matchLinks: JSON.parse(JSON.stringify(state.matchLinks))
+            };
+
+            state.matchState.selectedForm = { key, word };
+            
+            const btns = document.querySelectorAll('.match-src-btn');
+            btns.forEach(b => b.classList.remove('border-emerald-700', 'bg-emerald-50'));
+            document.getElementById(`match-src-${key}`).classList.add('border-emerald-700', 'bg-emerald-50');
+
+            checkCompleteMatchPair();
+        }
+
+        function selectMatchTarget(key) {
+            playSfx('click');
+            if(!state.matchState.selectedForm) {
+                alertInfo("First select one of the left side verb shapes, then click its meaning!");
+                return;
+            }
+            state.matchState.selectedTarget = key;
+            checkCompleteMatchPair();
+        }
+
+        function checkCompleteMatchPair() {
+            const m = state.matchState;
+            if (m.selectedForm && m.selectedTarget) {
+                state.matchLinks[m.selectedTarget] = {
+                    word: m.selectedForm.word,
+                    sourceKey: m.selectedForm.key
+                };
+
+                const label = document.getElementById(`match-label-for-${m.selectedTarget}`);
+                label.innerText = `✔️ Linked to: "${m.selectedForm.word}"`;
+                label.className = "mt-1 font-bold text-emerald-700 text-xs italic";
+
+                const srcBtn = document.getElementById(`match-src-${m.selectedForm.key}`);
+                srcBtn.classList.remove('border-emerald-700', 'bg-emerald-50');
+                srcBtn.classList.add('opacity-40', 'line-through');
+
+                state.matchState.selectedForm = null;
+                state.matchState.selectedTarget = null;
+                playSfx('coin');
+            }
+        }
+
+        function pressUnscrambleLetter(elem, letter, index) {
+            playSfx('click');
+            if (elem.classList.contains('opacity-40')) return;
+
+            state.previousUnscrambleState = {
+                unscrambleUserOrder: [...state.unscrambleUserOrder]
+            };
+
+            elem.classList.add('opacity-40', 'scale-90');
+            state.unscrambleUserOrder.push({ letter, button: elem });
+
+            const slots = document.querySelectorAll('.unscramble-slot');
+            for(let i=0; i<slots.length; i++) {
+                if(slots[i].innerText === '') {
+                    slots[i].innerText = letter.toUpperCase();
+                    break;
+                }
+            }
+        }
+
+        function resetUnscramble() {
+            playSfx('click');
+            const slots = document.querySelectorAll('.unscramble-slot');
+            slots.forEach(s => s.innerText = '');
+
+            const btns = document.querySelectorAll('.letter-tile-btn');
+            btns.forEach(b => b.classList.remove('opacity-40', 'scale-90'));
+
+            state.unscrambleUserOrder = [];
+            state.previousUnscrambleState = null;
+        }
+
+        // --- SAFETY UNDO ACTIONS ENGINES ---
+        function undoQuizAction() {
+            playSfx('click');
+            if (state.currentChallengeType === 'match') {
+                if (state.previousMatchState) {
+                    state.matchState.selectedForm = state.previousMatchState.selectedForm;
+                    state.matchState.selectedTarget = state.previousMatchState.selectedTarget;
+                    state.matchLinks = state.previousMatchState.matchLinks;
+                    
+                    const targets = ['Base Form', 'Past Simple', 'Past Participle'];
+                    targets.forEach(tgt => {
+                        const label = document.getElementById(`match-label-for-${tgt}`);
+                        if (state.matchLinks[tgt]) {
+                            label.innerText = `✔️ Linked to: "${state.matchLinks[tgt].word}"`;
+                            label.className = "mt-1 font-bold text-emerald-700 text-xs italic";
+                        } else {
+                            label.innerText = `[ Unlinked ]`;
+                            label.className = "mt-1 font-bold text-emerald-800 text-xs italic";
+                        }
+                    });
+
+                    const sources = ['Base Form', 'Past Simple', 'Past Participle'];
+                    sources.forEach(src => {
+                        const srcBtn = document.getElementById(`match-src-${src}`);
+                        let alreadyLinked = false;
+                        Object.keys(state.matchLinks).forEach(k => {
+                            if (state.matchLinks[k].sourceKey === src) alreadyLinked = true;
+                        });
+
+                        if (alreadyLinked) {
+                            srcBtn.classList.remove('border-emerald-700', 'bg-emerald-50');
+                            srcBtn.classList.add('opacity-40', 'line-through');
+                        } else {
+                            srcBtn.classList.remove('opacity-40', 'line-through', 'border-emerald-700', 'bg-emerald-50');
+                        }
+                    });
+
+                    state.previousMatchState = null;
+                } else {
+                    alertInfo("No recent linked connections found to undo!");
+                }
+            } else if (state.currentChallengeType === 'unscramble') {
+                if (state.previousUnscrambleState && state.unscrambleUserOrder.length > 0) {
+                    const lastMove = state.unscrambleUserOrder.pop();
+                    if (lastMove && lastMove.button) {
+                        lastMove.button.classList.remove('opacity-40', 'scale-90');
+                    }
+                    
+                    const slots = document.querySelectorAll('.unscramble-slot');
+                    slots.forEach(s => s.innerText = '');
+                    state.unscrambleUserOrder.forEach((item, idx) => {
+                        if (slots[idx]) slots[idx].innerText = item.letter.toUpperCase();
+                    });
+
+                    state.previousUnscrambleState = null;
+                } else {
+                    alertInfo("No letters have been placed yet to undo!");
+                }
+            } else if (state.currentChallengeType === 'mcq' || state.currentChallengeType === 'sentence') {
+                state.selectedAnswer = '';
+                if (state.currentChallengeType === 'mcq') {
+                    document.querySelectorAll('.mcq-option-btn').forEach(b => {
+                        b.className = "mcq-option-btn bg-white hover:bg-amber-100 p-4 rounded-xl border-2 border-amber-900/10 text-left font-bold text-amber-950 transition flex items-center justify-between";
+                        b.querySelector('.indicator-dot').className = "indicator-dot w-4 h-4 rounded-full border-2 border-amber-400";
+                    });
+                } else {
+                    document.querySelectorAll('.sentence-word-btn').forEach(b => {
+                        b.className = "sentence-word-btn bg-amber-100 hover:bg-emerald-800 hover:text-white p-3 rounded-xl border border-amber-900/20 font-bold text-amber-950 text-xs sm:text-sm transition font-mono";
+                    });
+                    document.getElementById('sentence-blank-space').innerText = '?';
+                }
+            } else if (state.currentChallengeType === 'fill') {
+                document.getElementById('fill-past-input').value = '';
+                document.getElementById('fill-participle-input').value = '';
+            }
+        }
+
+        // --- SUBMISSION & NON-STUCK FLOW ---
+        function checkUserAnswer() {
+            const verb = verbData[state.currentStage];
+            let isCorrect = false;
+            let displaySolution = "";
+
+            if (state.currentChallengeType === 'mcq') {
+                if (!state.selectedAnswer) {
+                    alertInfo("Select one of the multiple choice options first!");
+                    return;
+                }
+                isCorrect = (state.selectedAnswer.toLowerCase() === verb.past.toLowerCase());
+                displaySolution = `The Past Simple form of "${verb.base.toUpperCase()}" is "${verb.past}"`;
+
+            } else if (state.currentChallengeType === 'fill') {
+                const pAns = document.getElementById('fill-past-input').value.trim().toLowerCase();
+                const ppAns = document.getElementById('fill-participle-input').value.trim().toLowerCase();
+                if (!pAns || !ppAns) {
+                    alertInfo("Fill in both inputs first!");
+                    return;
+                }
+                isCorrect = (pAns === verb.past.toLowerCase() && ppAns === verb.participle.toLowerCase());
+                displaySolution = `Forms are: "${verb.past}" (Past Simple) and "${verb.participle}" (Past Participle)`;
+
+            } else if (state.currentChallengeType === 'sentence') {
+                if (!state.selectedAnswer) {
+                    alertInfo("Choose a blank filler word first!");
+                    return;
+                }
+                isCorrect = (state.selectedAnswer.toLowerCase() === state.sentenceCorrectWord.toLowerCase());
+                displaySolution = `The correct word for the context is "${state.sentenceCorrectWord}"`;
+
+            } else if (state.currentChallengeType === 'match') {
+                const linkKeys = Object.keys(state.matchLinks);
+                if (linkKeys.length < 3) {
+                    alertInfo("Conjugate and link all 3 forms first!");
+                    return;
+                }
+                const checkBase = state.matchLinks['Base Form']?.word === verb.base;
+                const checkPast = state.matchLinks['Past Simple']?.word === verb.past;
+                const checkPart = state.matchLinks['Past Participle']?.word === verb.participle;
+
+                isCorrect = (checkBase && checkPast && checkPart);
+                displaySolution = `All forms linked correctly: Base (${verb.base}) &rarr; Past (${verb.past}) &rarr; Participle (${verb.participle})`;
+
+            } else if (state.currentChallengeType === 'unscramble') {
+                const formedWord = state.unscrambleUserOrder.map(x => x.letter).join('');
+                if (formedWord.length < verb.past.length) {
+                    alertInfo("Unscramble and place all letters first!");
+                    return;
+                }
+                isCorrect = (formedWord.toLowerCase() === verb.past.toLowerCase());
+                displaySolution = `The correct spelling is "${verb.past}"`;
+            }
+
+            state.answersTotal++;
+            const feedbackElem = document.getElementById('game-feedback-area');
+            const cardEl = document.getElementById('challenge-card');
+
+            if (isCorrect) {
+                playSfx('victory');
+                state.answersCorrect++;
+                state.streak++;
+                if (state.streak > state.longestStreak) state.longestStreak = state.streak;
+
+                const congrats = ["Outstanding Explorer!", "Restored Successfully!", "Splendid discovery!"];
+                const pick = congrats[Math.floor(Math.random() * congrats.length)];
+
+                feedbackElem.innerHTML = `
+                    <div class="text-emerald-700 bg-emerald-50 px-4 py-3 rounded-2xl border border-emerald-200 text-xs sm:text-sm">
+                        ✔️ <strong>${pick}</strong> ${displaySolution}.
+                    </div>
+                `;
+
+                addXpAndCoins(15 + (state.streak > 3 ? 5 : 0), 10);
+                document.getElementById('btn-check-answer').classList.add('hidden');
+                document.getElementById('btn-next-stage').classList.remove('hidden');
+
+            } else {
+                playSfx('buzz');
+                state.streak = 0;
+                updateHeaderUI();
+
+                if (!state.failedVerbs.includes(verb.base)) {
+                    state.failedVerbs.push(verb.base);
+                }
+
+                feedbackElem.innerHTML = `
+                    <div class="text-rose-700 bg-rose-50 px-4 py-3 rounded-2xl border border-rose-200 text-xs sm:text-sm">
+                        ❌ <strong>Linguistic Trap!</strong> Not quite correct. <br>
+                        <span class="text-xs text-rose-600 block mt-1">Correct Solution: <strong>${verb.base} &rarr; ${verb.past} &rarr; ${verb.participle}</strong></span>
+                        <p class="text-[10px] text-amber-900 mt-2 font-semibold">Don't worry, we've saved this verb to your 📚 <strong>Mistakes study deck</strong>. Press the yellow button to continue forward!</p>
+                    </div>
+                `;
+
+                document.getElementById('btn-check-answer').classList.add('hidden');
+                document.getElementById('btn-next-stage').classList.remove('hidden');
+
+                cardEl.classList.add('shake-active');
+                setTimeout(() => cardEl.classList.remove('shake-active'), 300);
+            }
+        }
+
+        function advanceStage() {
+            playSfx('click');
+            const currentVerbObj = verbData[state.currentStage];
+            state.flashcardMasteredList[currentVerbObj.base] = true;
+
+            const next = state.currentStage + 1;
+            if (next >= 30) {
+                stopTimer();
+                switchScreen('victory-screen');
+            } else {
+                loadStage(next);
+            }
+        }
+
+        function switchScreen(screenId) {
+            document.querySelectorAll('section, main > section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(screenId).classList.remove('hidden');
+            if (screenId === 'victory-screen') {
+                calculateFinalStats();
+                startConfettiEffect();
+            }
+        }
+
+        // --- NEW: 3D WRITE-IT-ALL SANDBOX SECTION ---
+        function loadWriteallStage(idx) {
+            state.writeallStage = idx % verbData.length;
+            const verb = verbData[state.writeallStage];
+            
+            document.getElementById('writeall-visual-container').innerHTML = getVerbIconSVG(verb.base);
+            document.getElementById('writeall-verb-concept').innerText = `Concept: "${verb.definition}"`;
+            
+            clearWriteallInputs();
+            document.getElementById('writeall-feedback-area').innerText = '';
+        }
+
+        function clearWriteallInputs() {
+            document.getElementById('writeall-input-base').value = '';
+            document.getElementById('writeall-input-past').value = '';
+            document.getElementById('writeall-input-participle').value = '';
+        }
+
+        function skipWriteall() {
+            playSfx('click');
+            loadWriteallStage(state.writeallStage + 1);
+        }
+
+        function submitWriteall() {
+            const verb = verbData[state.writeallStage];
+            const baseIn = document.getElementById('writeall-input-base').value.trim().toLowerCase();
+            const pastIn = document.getElementById('writeall-input-past').value.trim().toLowerCase();
+            const partIn = document.getElementById('writeall-input-participle').value.trim().toLowerCase();
+
+            const feedback = document.getElementById('writeall-feedback-area');
+
+            if (!baseIn || !pastIn || !partIn) {
+                feedback.innerHTML = `<span class="text-rose-600">Please enter all three forms before verifying!</span>`;
+                playSfx('buzz');
+                return;
+            }
+
+            const isBaseCorrect = (baseIn === verb.base.toLowerCase());
+            const isPastCorrect = (pastIn === verb.past.toLowerCase());
+            const isPartCorrect = (partIn === verb.participle.toLowerCase());
+
+            if (isBaseCorrect && isPastCorrect && isPartCorrect) {
+                playSfx('victory');
+                feedback.innerHTML = `<span class="text-emerald-700">🎉 Spectacular! All three conjugation shapes match perfectly! +🪙 30 Coins</span>`;
+                addXpAndCoins(15, 30);
+                setTimeout(() => {
+                    loadWriteallStage(state.writeallStage + 1);
+                }, 2200);
+            } else {
+                playSfx('buzz');
+                let errs = [];
+                if (!isBaseCorrect) errs.push("Base Form");
+                if (!isPastCorrect) errs.push("Past Simple");
+                if (!isPartCorrect) errs.push("Past Participle");
+                feedback.innerHTML = `<span class="text-rose-600">❌ Check your: ${errs.join(', ')} and try again!</span>`;
+            }
+        }
+
+        // --- B1/B2 EMOTIONS VOCABULARY ENGINE ---
+        function buildB1VocabSection() {
+            const root = document.getElementById('vocab-grid-root');
+            root.innerHTML = '';
+
+            b1VocabList.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-white p-3 rounded-xl border-2 border-amber-900/10 shadow-sm hover:border-[#D8B257] transition flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-extrabold text-[#4A2810] text-sm">${item.word}</span>
+                            <button onclick="speakText('${item.word}')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 px-1.5 py-0.5 rounded">🔊</button>
+                        </div>
+                        <p class="text-[10px] text-amber-900/80 leading-snug">${item.def}</p>
+                    </div>
+                    <p class="text-[9px] text-emerald-800 italic mt-2">"${item.ex}"</p>
+                `;
+                root.appendChild(card);
+            });
+        }
+
+        function resetVocabMiniGame() {
+            const target = b1VocabList[Math.floor(Math.random() * b1VocabList.length)];
+            state.vocabCurrentPair = target;
+
+            document.getElementById('vocab-target-def').innerText = target.def;
+            document.getElementById('vocab-mini-feedback').innerText = '';
+
+            const choices = [target.word];
+            while (choices.length < 3) {
+                const randomWord = b1VocabList[Math.floor(Math.random() * b1VocabList.length)].word;
+                if (!choices.includes(randomWord)) choices.push(randomWord);
+            }
+            choices.sort(() => Math.random() - 0.5);
+
+            const optionsRow = document.getElementById('vocab-game-options');
+            optionsRow.innerHTML = '';
+            choices.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "bg-amber-200 hover:bg-amber-300 text-[#4A2810] font-bold text-xs py-1.5 px-3 rounded-lg border border-amber-900/20";
+                btn.innerText = opt;
+                btn.onclick = () => checkVocabChoice(opt);
+                optionsRow.appendChild(btn);
+            });
+        }
+
+        function checkVocabChoice(choice) {
+            const feedback = document.getElementById('vocab-mini-feedback');
+            if (choice === state.vocabCurrentPair.word) {
+                playSfx('victory');
+                feedback.innerText = "🎉 Correct! You earned 20 coins!";
+                feedback.className = "text-xs font-bold text-emerald-700 mt-2 text-center h-4";
+                addXpAndCoins(10, 20);
+                setTimeout(resetVocabMiniGame, 2000);
+            } else {
+                playSfx('buzz');
+                feedback.innerText = "❌ Incorrect choice. Try again!";
+                feedback.className = "text-xs font-bold text-rose-700 mt-2 text-center h-4";
+            }
+        }
+
+        // --- WORD SEARCH PUZZLE (SOPA DE LETRAS) ENGINE ---
+        function regenerateWordsearch() {
+            playSfx('click');
+            state.wordsearchSelectedCells = [];
+            state.wordsearchFoundWords = [];
+            document.getElementById('wordsearch-current-word').innerText = "-";
+            document.getElementById('wordsearch-feedback').innerText = "";
+
+            const pastVerbs = verbData.map(v => v.past.toUpperCase());
+            const uniquePast = [...new Set(pastVerbs)];
+            
+            state.wordsearchWords = uniquePast.sort(() => Math.random() - 0.5).slice(0, 6);
+
+            const size = 10;
+            const grid = Array(size).fill(null).map(() => Array(size).fill(""));
+
+            state.wordsearchWords.forEach(word => {
+                let placed = false;
+                let attempts = 0;
+                while (!placed && attempts < 100) {
+                    attempts++;
+                    const direction = Math.random() > 0.5 ? 'H' : 'V'; 
+                    const row = Math.floor(Math.random() * size);
+                    const col = Math.floor(Math.random() * size);
+
+                    if (direction === 'H') {
+                        if (col + word.length <= size) {
+                            let canPlace = true;
+                            for (let i = 0; i < word.length; i++) {
+                                if (grid[row][col + i] !== "" && grid[row][col + i] !== word[i]) {
+                                    canPlace = false;
+                                    break;
+                                }
+                            }
+                            if (canPlace) {
+                                for (let i = 0; i < word.length; i++) {
+                                    grid[row][col + i] = word[i];
+                                }
+                                placed = true;
+                            }
+                        }
+                    } else {
+                        if (row + word.length <= size) {
+                            let canPlace = true;
+                            for (let i = 0; i < word.length; i++) {
+                                if (grid[row + i][col] !== "" && grid[row + i][col] !== word[i]) {
+                                    canPlace = false;
+                                    break;
+                                }
+                            }
+                            if (canPlace) {
+                                for (let i = 0; i < word.length; i++) {
+                                    grid[row + i][col] = word[i];
+                                }
+                                placed = true;
+                            }
+                        }
+                    }
+                }
+            });
+
+            const alph = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    if (grid[r][c] === "") {
+                        grid[r][c] = alph[Math.floor(Math.random() * alph.length)];
+                    }
+                }
+            }
+
+            state.wordsearchGrid = grid;
+            renderWordsearchGrid();
+            renderWordsearchList();
+        }
+
+        function renderWordsearchGrid() {
+            const container = document.getElementById('wordsearch-grid-container');
+            container.innerHTML = '';
+
+            for (let r = 0; r < 10; r++) {
+                for (let c = 0; c < 10; c++) {
+                    const val = state.wordsearchGrid[r][c];
+                    const cell = document.createElement('button');
+                    cell.className = "wordsearch-cell bg-white border border-amber-950/20 text-center font-black text-sm sm:text-base text-amber-950 hover:bg-amber-100 font-mono";
+                    cell.innerText = val;
+                    cell.id = `ws-${r}-${c}`;
+                    cell.onclick = () => toggleWordsearchCell(r, c, val);
+                    container.appendChild(cell);
+                }
+            }
+        }
+
+        function renderWordsearchList() {
+            const container = document.getElementById('wordsearch-list-container');
+            container.innerHTML = '';
+
+            state.wordsearchWords.forEach(word => {
+                const found = state.wordsearchFoundWords.includes(word);
+                const item = document.createElement('div');
+                item.className = `flex items-center gap-1.5 p-1 rounded font-bold ${found ? 'text-emerald-700 line-through opacity-60' : 'text-[#4A2810]'}`;
+                item.innerHTML = `
+                    <span>${found ? '✔️' : '🔎'}</span>
+                    <span>${word}</span>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function toggleWordsearchCell(r, c, val) {
+            playSfx('click');
+            
+            const index = state.wordsearchSelectedCells.findIndex(cell => cell.r === r && cell.c === c);
+
+            if (index > -1) {
+                state.wordsearchSelectedCells.splice(index, 1);
+                document.getElementById(`ws-${r}-${c}`).classList.remove('selected');
+            } else {
+                state.wordsearchSelectedCells.push({ r, c, val });
+                document.getElementById(`ws-${r}-${c}`).classList.add('selected');
+            }
+
+            const currentStr = state.wordsearchSelectedCells.map(cell => cell.val).join('');
+            document.getElementById('wordsearch-current-word').innerText = currentStr || "-";
+        }
+
+        // --- SPEECH & SOUNDS ENGINES ---
+        function speakCurrentVerb() {
+            const verb = verbData[state.currentStage];
+            speakText(`${verb.base}, ${verb.past}, ${verb.participle}`);
+        }
+
+        function speakCardAudio(event) {
+            event.stopPropagation();
+            const verb = state.filteredFlashcards[state.flashcardIndex];
+            speakText(`${verb.base}, ${verb.past}, ${verb.participle}`);
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                const selectedLang = state.selectedAccent; 
+                utterance.lang = selectedLang;
+                
+                const voices = window.speechSynthesis.getVoices();
+                const matchedVoice = voices.find(v => v.lang.toLowerCase().startsWith(selectedLang.toLowerCase()));
+                if (matchedVoice) utterance.voice = matchedVoice;
+
+                utterance.rate = 0.85;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        let audioCtx = null;
+        function initAudio() {
+            try { window.AudioContext = window.AudioContext || window.webkitAudioContext; } catch (e) {}
+        }
+
+        function playSfx(type) {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const now = audioCtx.currentTime;
+            if (type === 'click') {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(350, now);
+                osc.frequency.exponentialRampToValueAtTime(100, now + 0.1);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.1);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(now); osc.stop(now + 0.12);
+
+            } else if (type === 'coin') {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(900, now);
+                osc.frequency.setValueAtTime(1250, now + 0.08);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.25);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(now); osc.stop(now + 0.3);
+
+            } else if (type === 'buzz') {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(130, now);
+                osc.frequency.linearRampToValueAtTime(70, now + 0.3);
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.35);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(now); osc.stop(now + 0.4);
+
+            } else if (type === 'victory') {
+                const osc1 = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(523.25, now);
+                osc1.frequency.setValueAtTime(659.25, now + 0.08);
+                osc1.frequency.setValueAtTime(783.99, now + 0.16);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.linearRampToValueAtTime(0, now + 0.35);
+                osc1.connect(gain); gain.connect(audioCtx.destination);
+                osc1.start(now); osc1.stop(now + 0.4);
+
+            } else if (type === 'levelUp') {
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + (idx * 0.08));
+                    gain.gain.setValueAtTime(0.12, now + (idx * 0.08));
+                    gain.gain.linearRampToValueAtTime(0, now + (idx * 0.08) + 0.15);
+                    osc.connect(gain); gain.connect(audioCtx.destination);
+                    osc.start(now + (idx * 0.08)); osc.stop(now + (idx * 0.08) + 0.18);
+                });
+            }
+        }
+
+        // --- VICTORY DECORATION ---
+        function calculateFinalStats() {
+            const accuracy = state.answersTotal > 0 ? Math.round((state.answersCorrect / state.answersTotal) * 100) : 100;
+            document.getElementById('victory-coins').innerText = `${state.coins} 🪙`;
+            document.getElementById('victory-accuracy').innerText = `${accuracy}%`;
+            document.getElementById('victory-streak').innerText = `${state.longestStreak} Streak`;
+            document.getElementById('victory-time').innerText = formatTime(state.timeElapsed);
+        }
+
+        function formatTime(totalSeconds) {
+            const m = Math.floor(totalSeconds / 60);
+            const s = totalSeconds % 60;
+            return `${m}m ${s}s`;
+        }
+
+        function restartEntireGame() {
+            state.level = 1;
+            state.xp = 0;
+            state.coins = 10;
+            state.streak = 0;
+            state.longestStreak = 0;
+            state.currentStage = 0;
+            state.answersCorrect = 0;
+            state.answersTotal = 0;
+            state.failedVerbs = [];
+            state.startTime = Date.now();
+            
+            verbData.forEach(v => state.flashcardMasteredList[v.base] = false);
+
+            document.getElementById('global-header').classList.remove('hidden');
+            updateHeaderUI();
+            switchTab('tab-quiz');
+        }
+
+        // --- CUSTOM ALERT DIALOG ---
+        function alertInfo(message, title = "Explorer Logbook") {
+            document.getElementById('alert-modal-title').innerText = title;
+            document.getElementById('alert-modal-text').innerHTML = message;
+            document.getElementById('custom-alert-modal').classList.remove('hidden');
+        }
+
+        function closeAlertModal() {
+            playSfx('click');
+            document.getElementById('custom-alert-modal').classList.add('hidden');
+        }
+
+        // --- CANVAS CONFETTI EFFECT ---
+        function startConfettiEffect() {
+            const canvas = document.getElementById('victory-canvas');
+            const ctx = canvas.getContext('2d');
+            let animationFrameId;
+
+            function resizeCanvas() {
+                canvas.width = canvas.parentElement.clientWidth;
+                canvas.height = canvas.parentElement.clientHeight;
+            }
+            resizeCanvas();
+
+            const particles = [];
+            for (let i = 0; i < 50; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 4 + 2,
+                    d: Math.random() * canvas.height,
+                    color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+                    tilt: Math.random() * 10 - 5
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    ctx.beginPath();
+                    ctx.lineWidth = p.r;
+                    ctx.strokeStyle = p.color;
+                    ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+                    ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+                    ctx.stroke();
+
+                    p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+                    p.tilt = Math.sin(p.d - p.r);
+
+                    if (p.y > canvas.height) {
+                        p.y = -10;
+                        p.x = Math.random() * canvas.width;
+                    }
+                });
+                animationFrameId = requestAnimationFrame(draw);
+            }
+            draw();
+
+            const observer = new MutationObserver(() => {
+                if (document.getElementById('victory-screen').classList.contains('hidden')) {
+                    cancelAnimationFrame(animationFrameId);
+                    observer.disconnect();
+                }
+            });
+            observer.observe(document.getElementById('victory-screen'), { attributes: true, attributeFilter: ['class'] });
+        }
+    </script>
+</body>
+</html>
